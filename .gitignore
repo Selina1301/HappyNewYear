@@ -31,3 +31,8 @@ logs/
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
+
+# Runtime visitor/draw state (private to host PC)
+storage/state.json
+storage/*.tmp
+

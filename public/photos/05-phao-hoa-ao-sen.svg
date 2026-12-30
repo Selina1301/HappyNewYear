@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="night5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172031"/>
+      <stop offset="62%" stop-color="#283549"/>
+      <stop offset="100%" stop-color="#1d2736"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#night5)"/>
+  <!-- Firework bursts -->
+  <g stroke-linecap="round">
+    <!-- Gold firework -->
+    <g transform="translate(185 170)" stroke="#f3c65f" stroke-width="5">
+      <line x1="0" y1="-82" x2="0" y2="-24"/><line x1="0" y1="24" x2="0" y2="82"/>
+      <line x1="-82" y1="0" x2="-24" y2="0"/><line x1="24" y1="0" x2="82" y2="0"/>
+      <line x1="-58" y1="-58" x2="-18" y2="-18"/><line x1="18" y1="18" x2="58" y2="58"/>
+      <line x1="58" y1="-58" x2="18" y2="-18"/><line x1="-18" y1="18" x2="-58" y2="58"/>
+      <circle cx="0" cy="0" r="10" fill="#fff2c2" stroke="none"/>
+    </g>
+    <!-- Crimson firework -->
+    <g transform="translate(415 145)" stroke="#ea5845" stroke-width="5">
+      <line x1="0" y1="-70" x2="0" y2="-20"/><line x1="0" y1="20" x2="0" y2="70"/>
+      <line x1="-70" y1="0" x2="-20" y2="0"/><line x1="20" y1="0" x2="70" y2="0"/>
+      <line x1="-48" y1="-48" x2="-15" y2="-15"/><line x1="15" y1="15" x2="48" y2="48"/>
+      <line x1="48" y1="-48" x2="15" y2="-15"/><line x1="-15" y1="15" x2="-48" y2="48"/>
+      <circle cx="0" cy="0" r="9" fill="#ffd9a0" stroke="none"/>
+    </g>
+    <!-- Small jade sparkle -->
+    <g transform="translate(305 230)" stroke="#9ed8be" stroke-width="4">
+      <line x1="0" y1="-40" x2="0" y2="-12"/><line x1="0" y1="12" x2="0" y2="40"/>
+      <line x1="-40" y1="0" x2="-12" y2="0"/><line x1="12" y1="0" x2="40" y2="0"/>
+    </g>
+  </g>
+  <!-- Karst mountain silhouettes -->
+  <path d="M0 390 C45 300 95 305 130 390 C170 280 235 285 275 390 C320 275 385 280 430 390 C480 295 545 300 600 390 Z" fill="#1b232e" stroke="#0d1118" stroke-width="6"/>
+  <!-- Horizon line -->
+  <line x1="0" y1="392" x2="600" y2="392" stroke="#0e1218" stroke-width="8"/>
+  <!-- Lotus pond reflection -->
+  <rect x="0" y="396" width="600" height="204" fill="#182534"/>
+  <!-- Water shimmer reflections -->
+  <g opacity="0.55" stroke-linecap="round">
+    <line x1="140" y1="435" x2="230" y2="435" stroke="#f3c65f" stroke-width="6"/>
+    <line x1="158" y1="468" x2="215" y2="468" stroke="#f3c65f" stroke-width="4"/>
+    <line x1="375" y1="445" x2="455" y2="445" stroke="#ea5845" stroke-width="6"/>
+    <line x1="392" y1="482" x2="442" y2="482" stroke="#ea5845" stroke-width="4"/>
+  </g>
+  <!-- Thick-outlined lotus leaves & floating lantern on water -->
+  <ellipse cx="120" cy="525" rx="64" ry="20" fill="#3a6351" stroke="#0f151b" stroke-width="5"/>
+  <ellipse cx="475" cy="532" rx="72" ry="22" fill="#3a6351" stroke="#0f151b" stroke-width="5"/>
+  <path d="M268 518 L300 478 L332 518 Z" fill="#e67e38" stroke="#0f151b" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="300" cy="522" rx="44" ry="12" fill="#d94e3a" stroke="#0f151b" stroke-width="5"/>
+</svg>

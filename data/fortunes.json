@@ -1,0 +1,706 @@
+[
+  {
+    "number": 1,
+    "rank": "Đại Cát",
+    "tier": "dai-cat",
+    "title": "Hoa Gạo Đỏ Trời",
+    "poem": [
+      "Đầu làng hoa gạo thắp đèn xuân,",
+      "Én liệng trời cao báo phước gần.",
+      "Gió thuận buồm căng qua sóng lớn,",
+      "Công danh tài lộc vẹn mười phân."
+    ],
+    "summary": "Quẻ mở đầu cực vượng khí cho năm Đinh Mùi: sự rực rỡ đến sau quãng thời gian bền bỉ âm thầm. Mọi nỗ lực trước đây bắt đầu kết trái rõ rệt.",
+    "aspects": {
+      "congDanh": "Có bước tiến nổi bật, dễ được giao trọng trách hoặc hoàn thành mục tiêu lớn trước hạn.",
+      "taiLoc": "Nguồn thu chính ổn định và có thêm khoản thưởng hoặc cơ hội sinh lời bất ngờ vào giữa năm.",
+      "tinhDuyen": "Ấm áp, cởi mở; người độc thân dễ gặp người cùng tần số qua bạn bè hoặc sự kiện vui.",
+      "sucKhoe": "Khí sắc tốt, chỉ cần giữ nhịp sinh hoạt đều để duy trì năng lượng bền bỉ."
+    },
+    "advice": "Hãy tự tin khởi động kế hoạch bạn đã ấp ủ lâu nhất ngay trong quý I.",
+    "luckyColor": "Đỏ hoa gạo",
+    "luckyNumber": "07 · 27"
+  },
+  {
+    "number": 2,
+    "rank": "Đại Cát",
+    "tier": "dai-cat",
+    "title": "Cá Chép Vượt Vũ Môn",
+    "poem": [
+      "Sóng cả không ngăn chí hướng lên,",
+      "Mây xanh rộng mở lối đi bền.",
+      "Một phen rẽ nước hóa rồng bạc,",
+      "Danh tiếng theo xuân mãi vững nền."
+    ],
+    "summary": "Quẻ của sự bứt phá và thăng hạng. Những thử thách tưởng chừng khó khăn chính là bệ phóng giúp bạn lột xác.",
+    "aspects": {
+      "congDanh": "Thi cử, phỏng vấn, chuyển việc hoặc dự án lớn đều có xác suất thành công rất cao.",
+      "taiLoc": "Tăng trưởng theo năng lực thật; càng chủ động học kỹ năng mới càng sinh lộc.",
+      "tinhDuyen": "Cần cân bằng giữa mục tiêu cá nhân và thời gian lắng nghe người thân thương.",
+      "sucKhoe": "Tốt; nên vận động ngoài trời để giải tỏa căng thẳng khi bận rộn."
+    },
+    "advice": "Đừng ngại thử thách ở tầm cao hơn — năm nay bạn đủ sức vượt qua.",
+    "luckyColor": "Vàng kim",
+    "luckyNumber": "09 · 18"
+  },
+  {
+    "number": 3,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Đinh Mùi Gặp Cỏ Non",
+    "poem": [
+      "Dê hiền dạo bước giữa đồng xanh,",
+      "Sương sớm long lanh nắng dịu lành.",
+      "Chẳng vội bon chen mà vẫn đủ,",
+      "An nhiên gom trọn phúc bình thanh."
+    ],
+    "summary": "Quẻ hợp mệnh năm 2027 Đinh Mùi: điềm tĩnh, chắc chắn, càng sống tử tế và kiên định thì phúc khí càng tự tìm tới.",
+    "aspects": {
+      "congDanh": "Phát triển đều đặn, môi trường đồng đội hòa thuận và ít thị phi.",
+      "taiLoc": "Dòng tiền bền vững, dễ tích lũy được khoản tiết kiệm đáng kể cuối năm.",
+      "tinhDuyen": "Nhẹ nhàng, chân thành; các hiểu lầm cũ dễ dàng được hóa giải.",
+      "sucKhoe": "Tinh thần thư thái, giấc ngủ sâu giúp thể chất phục hồi rất tốt."
+    },
+    "advice": "Giữ nhịp đi đều của riêng mình, đừng bị cuốn theo tốc độ vội vã của người khác.",
+    "luckyColor": "Xanh ngọc non",
+    "luckyNumber": "06 · 16"
+  },
+  {
+    "number": 4,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Gió Xuân Đưa Lộc",
+    "poem": [
+      "Gió đông thổi nhẹ mái hiên nhà,",
+      "Tin tốt đường xa gửi ghé qua.",
+      "Quý nhân tương ngộ trong chớp mắt,",
+      "Một năm suôn sẻ nở trăm hoa."
+    ],
+    "summary": "Quẻ quý nhân phù trợ: những cuộc gặp gỡ tình cờ hoặc lời giới thiệu từ người quen sẽ mở ra cánh cửa bất ngờ.",
+    "aspects": {
+      "congDanh": "Dễ gặp người dẫn dắt tốt hoặc đối tác ăn ý giúp dự án tăng tốc.",
+      "taiLoc": "Có lộc từ hợp tác, giới thiệu hoặc công việc tay trái.",
+      "tinhDuyen": "Vượng duyên giao tiếp, dễ kết thêm nhiều bạn bè chất lượng.",
+      "sucKhoe": "Ổn định, chú ý uống đủ nước khi di chuyển nhiều."
+    },
+    "advice": "Gặp lời mời cà phê hay gặp gỡ đầu năm thì đừng ngại gật đầu nhé!",
+    "luckyColor": "Cam đất ấm",
+    "luckyNumber": "03 · 21"
+  },
+  {
+    "number": 5,
+    "rank": "Đại Cát",
+    "tier": "dai-cat",
+    "title": "Minh Châu Xuất Hải",
+    "poem": [
+      "Ngọc quý ẩn sâu dưới đáy ghềnh,",
+      "Gặp thời sóng lặng sáng lung linh.",
+      "Tài năng ủ kỹ nay bừng rạng,",
+      "Chẳng cần phô trương tự hữu danh."
+    ],
+    "summary": "Giá trị thật của bạn cuối cùng được nhìn nhận xứng đáng. Năm 2027 là lúc bước ra ánh sáng.",
+    "aspects": {
+      "congDanh": "Sản phẩm, bài làm hoặc ý tưởng sáng tạo của bạn nhận được lời khen và sự tin tưởng.",
+      "taiLoc": "Khởi sắc mạnh từ giữa năm trở đi nhờ uy tín cá nhân.",
+      "tinhDuyen": "Thu hút tự nhiên bởi sự tự tin và chân thành.",
+      "sucKhoe": "Khỏe khoắn; nhớ cho mắt và lưng nghỉ ngơi sau giờ làm việc."
+    },
+    "advice": "Đừng tự đánh giá thấp mình — hãy mạnh dạn chia sẻ thành quả bạn làm được.",
+    "luckyColor": "Trắng ngà ánh vàng",
+    "luckyNumber": "01 · 19"
+  },
+  {
+    "number": 6,
+    "rank": "Trung Cát",
+    "tier": "trung-cat",
+    "title": "Trà Ấm Đêm Đông",
+    "poem": [
+      "Bên hiên chén trà tỏa hương thanh,",
+      "Lặng ngắm mây trôi giữa đất lành.",
+      "Chậm lại một nhịp nhìn thấu rõ,",
+      "Đường xa rồi sẽ hóa thênh thang."
+    ],
+    "summary": "Quẻ của sự tĩnh tại và sáng suốt. Khi không hấp tấp, bạn sẽ nhìn ra hướng đi khôn ngoan nhất mà người vội bỏ lỡ.",
+    "aspects": {
+      "congDanh": "Phù hợp để củng cố nền tảng, hoàn thiện quy trình trước khi bứt tốc cuối năm.",
+      "taiLoc": "Nên ưu tiên an toàn, tránh đầu tư theo cảm xúc đám đông.",
+      "tinhDuyen": "Những cuộc trò chuyện sâu sắc giúp hai người hiểu nhau hơn nhiều.",
+      "sucKhoe": "Nên chăm sóc hệ tiêu hóa và giảm thức khuya."
+    },
+    "advice": "Trước mỗi quyết định lớn, hãy ngủ một giấc thật ngon rồi mới chốt.",
+    "luckyColor": "Nâu trà cổ",
+    "luckyNumber": "04 · 14"
+  },
+  {
+    "number": 7,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Én Lượn Mái Đình",
+    "poem": [
+      "Chim én gọi bầy rộn mái cong,",
+      "Tin vui nối tiếp thỏa chờ mong.",
+      "Gia đạo thuận hòa thêm vượng khí,",
+      "Đi xa trở lại vẫn ấm lòng."
+    ],
+    "summary": "Quẻ đoàn viên và tin vui gia đạo. Hậu phương bình yên trở thành điểm tựa cực lớn cho mọi kế hoạch bên ngoài.",
+    "aspects": {
+      "congDanh": "Thuận lợi trong các công việc mang tính kết nối cộng đồng hoặc đội nhóm.",
+      "taiLoc": "Dễ có lộc chung cùng gia đình hoặc được người thân hỗ trợ đúng lúc.",
+      "tinhDuyen": "Gắn kết sâu sắc, dễ tính chuyện đường dài hoặc có chuyến đi đáng nhớ chung.",
+      "sucKhoe": "Cả nhà đều an lành, tinh thần phấn chấn."
+    },
+    "advice": "Dành nhiều bữa cơm và cuộc gọi hỏi thăm người thân hơn trong năm mới.",
+    "luckyColor": "Đỏ son trầm",
+    "luckyNumber": "02 · 22"
+  },
+  {
+    "number": 8,
+    "rank": "Đại Cát",
+    "tier": "dai-cat",
+    "title": "Khởi Đầu Vạn Lý",
+    "poem": [
+      "Giày mới chân bền bước dặm khơi,",
+      "Bốn phương mây trắng đón chào mời.",
+      "Đi một ngày đàng thêm sàng khôn,",
+      "Trải nghiệm nở hoa khắp cuộc đời."
+    ],
+    "summary": "Quẻ dịch chuyển đại cát: du lịch, công tác, du học hoặc chuyển sang môi trường mới đều mang lại vận hội rất đẹp.",
+    "aspects": {
+      "congDanh": "Cơ hội mở rộng sang lĩnh vực hoặc địa bàn mới đầy hứa hẹn.",
+      "taiLoc": "Càng năng động kết nối càng dễ tìm ra nguồn thu mới.",
+      "tinhDuyen": "Duyên lành có thể nảy nở ngay trên một hành trình hoặc vùng đất mới.",
+      "sucKhoe": "Thể lực dẻo dai, hợp với các bộ môn đi bộ, chạy bộ hoặc leo núi."
+    },
+    "advice": "Lên kế hoạch ít nhất một chuyến đi tới nơi bạn chưa từng đặt chân trong năm 2027.",
+    "luckyColor": "Xanh lam chàm",
+    "luckyNumber": "05 · 25"
+  },
+  {
+    "number": 9,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Trúc Xanh Giữa Gió",
+    "poem": [
+      "Gió lay cành trúc chẳng hề nghiêng,",
+      "Gốc rễ bám sâu đất bình yên.",
+      "Mềm dẻo mà không mất khí phách,",
+      "Qua cơn thử lửa hóa thần tiên."
+    ],
+    "summary": "Bản lĩnh vững vàng là siêu năng lực của bạn năm nay. Biết linh hoạt ứng biến nhưng vẫn giữ vững nguyên tắc.",
+    "aspects": {
+      "congDanh": "Giải quyết gọn những ca khó giúp bạn ghi điểm tuyệt đối với cấp trên và đồng nghiệp.",
+      "taiLoc": "Ổn định và đi lên bền vững, tránh được các khoản chi phí phát sinh không đáng.",
+      "tinhDuyen": "Sự chân thành, thẳng thắn giúp mối quan hệ ngày càng tin cậy.",
+      "sucKhoe": "Chú ý giãn cơ vai gáy và giữ tư thế tốt."
+    },
+    "advice": "Khi gặp chuyện bất ngờ, hãy mỉm cười trước rồi xử lý — mọi nút thắt sẽ tự mở.",
+    "luckyColor": "Xanh tre",
+    "luckyNumber": "08 · 18"
+  },
+  {
+    "number": 10,
+    "rank": "Trung Cát",
+    "tier": "trung-cat",
+    "title": "Mưa Xuân Thấm Đất",
+    "poem": [
+      "Lất phất mưa bụi rải sân đình,",
+      "Mầm nhỏ âm thầm đội đất xinh.",
+      "Chớ nản vì hoa chưa vội nở,",
+      "Đủ nắng đủ ngày sắc lung linh."
+    ],
+    "summary": "Giai đoạn gieo hạt màu mỡ. Thành quả lớn không đến trong một sớm một chiều nhưng mỗi ngày bạn đều đang tiến rất chắc.",
+    "aspects": {
+      "congDanh": "Học thêm ngoại ngữ, chứng chỉ hoặc kỹ năng lõi sẽ sinh lời gấp bội vào cuối năm.",
+      "taiLoc": "Tích tiểu thành đại; lập ngân sách rõ ràng sẽ thấy dư dả bất ngờ.",
+      "tinhDuyen": "Mưa dầm thấm lâu, sự quan tâm nhỏ hàng ngày quý hơn lời hoa mỹ.",
+      "sucKhoe": "Tốt nếu duy trì thói quen tập nhẹ 20 phút mỗi ngày."
+    },
+    "advice": "Kiên trì thêm một chút với việc bạn định bỏ dở — kết quả đang ở rất gần rồi.",
+    "luckyColor": "Xanh rêu dịu",
+    "luckyNumber": "10 · 20"
+  },
+  {
+    "number": 11,
+    "rank": "Đại Cát",
+    "tier": "dai-cat",
+    "title": "Kho Thóc Đầy Bồ",
+    "poem": [
+      "Lúa chín trĩu bông khắp cánh đồng,",
+      "Mùa màng bội thu thỏa đợi trông.",
+      "Tiền vào đều đặn tâm an lạc,",
+      "Chia sẻ niềm vui phúc chất chồng."
+    ],
+    "summary": "Quẻ tài lộc sung túc! Thu nhập và giá trị tích lũy năm 2027 có dấu hiệu khởi sắc rõ rệt.",
+    "aspects": {
+      "congDanh": "Những dự án mang lại hiệu quả thực tế sẽ giúp bạn tăng thu nhập đáng kể.",
+      "taiLoc": "Rất vượng; dễ nhận thưởng, tăng lương hoặc chốt được thỏa thuận có lợi.",
+      "tinhDuyen": "Vui vẻ, hào phóng; nên cùng nhau tận hưởng những niềm vui nhỏ giản dị.",
+      "sucKhoe": "Ăn uống ngon miệng, nhớ cân bằng rau xanh và vận động."
+    },
+    "advice": "Khi có lộc, hãy trích một phần nhỏ làm việc thiện hoặc khao người thương để lộc càng bền.",
+    "luckyColor": "Vàng lúa chín",
+    "luckyNumber": "08 · 28"
+  },
+  {
+    "number": 12,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Đèn Lồng Soi Ngõ",
+    "poem": [
+      "Đêm sâu phố cổ ánh đèn hồng,",
+      "Soi sáng đường đi khỏi lạc dòng.",
+      "Tâm sáng tự nhiên nhìn rõ lối,",
+      "Mọi điều khúc mắc hóa hư không."
+    ],
+    "summary": "Những điều còn mơ hồ từ năm 2026 sẽ dần sáng tỏ ngay đầu xuân. Bạn tìm lại được mục tiêu rõ ràng đầy cảm hứng.",
+    "aspects": {
+      "congDanh": "Xác định rõ hướng đi sự nghiệp, không còn phân vân đứng giữa ngã ba đường.",
+      "taiLoc": "Kiểm soát chi tiêu thông minh hơn hẳn năm cũ.",
+      "tinhDuyen": "Rõ ràng trong cảm xúc, biết ai thực sự xứng đáng để mình trân trọng.",
+      "sucKhoe": "Nhẹ nhõm vì giảm hẳn gánh nặng suy nghĩ."
+    },
+    "advice": "Viết ra giấy 3 điều quan trọng nhất bạn muốn làm xong trong năm 2027 và dán trước bàn.",
+    "luckyColor": "Đỏ lồng đèn",
+    "luckyNumber": "11 · 23"
+  },
+  {
+    "number": 13,
+    "rank": "Tiểu Cát",
+    "tier": "tieu-cat",
+    "title": "Cánh Diều Gặp Gió Nhẹ",
+    "poem": [
+      "Đầu xuân thả nhẹ cánh diều giấy,",
+      "Gió thoảng nâng cao chẳng vội bay.",
+      "Vui vẻ thả lòng theo nhịp sống,",
+      "Bình an gom góp trọn từng ngày."
+    ],
+    "summary": "Một năm êm ả, nhẹ nhàng, không sóng gió lớn và tràn ngập những niềm vui đời thường dễ thương.",
+    "aspects": {
+      "congDanh": "Áp lực vừa phải, có thêm khoảng trống để chăm chút sở thích cá nhân.",
+      "taiLoc": "Đủ đầy, thoải mái chi tiêu cho những thứ làm mình vui nếu tránh mua bốc đồng.",
+      "tinhDuyen": "Dễ thương, tự nhiên, ít tranh cãi vụn vặt.",
+      "sucKhoe": "Tốt; rất hợp để tập thở sâu, đọc sách hoặc chăm cây."
+    },
+    "advice": "Hạnh phúc không nhất thiết phải ồn ào — hãy tận hưởng sự bình yên quý giá này.",
+    "luckyColor": "Xanh da trời nhạt",
+    "luckyNumber": "03 · 13"
+  },
+  {
+    "number": 14,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Sen Hồng Nở Ao Quê",
+    "poem": [
+      "Giữa bùn vẫn giữ nét thanh cao,",
+      "Hương tỏa bình minh gió ngọt ngào.",
+      "Lòng thiện giữ bền qua năm tháng,",
+      "Phúc lành tự khắc ghé về trao."
+    ],
+    "summary": "Quẻ của nhân duyên đẹp và uy tín lâu dài. Sự tử tế của bạn mang lại cảm tình đặc biệt từ mọi người xung quanh.",
+    "aspects": {
+      "congDanh": "Được đồng nghiệp và đối tác tin cậy giao việc quan trọng.",
+      "taiLoc": "Lộc đến từ những việc làm chính trực, càng lâu dài càng bền.",
+      "tinhDuyen": "Rất đẹp; dễ gặp mối duyên tinh tế, biết trân trọng giá trị bên trong.",
+      "sucKhoe": "Tâm an thì thân khỏe, hạn chế đồ cay nóng vào mùa hè."
+    },
+    "advice": "Giữ trái tim ấm áp nhưng đừng quên đặt ranh giới lành mạnh để bảo vệ năng lượng của mình.",
+    "luckyColor": "Hồng cánh sen",
+    "luckyNumber": "07 · 17"
+  },
+  {
+    "number": 15,
+    "rank": "Đại Cát",
+    "tier": "dai-cat",
+    "title": "Bút Hoa Khai Trí",
+    "poem": [
+      "Mực tàu giấy dó nét rồng bay,",
+      "Ý tưởng tuôn trào đẹp từng ngày.",
+      "Học một biết mười thông vạn lẽ,",
+      "Vinh quang rạng rỡ nắm trong tay."
+    ],
+    "summary": "Quẻ cực vượng cho học vấn, thi cử, sáng tạo, nghệ thuật và công nghệ. Trí tuệ minh mẫn giúp bạn tạo ra đột phá.",
+    "aspects": {
+      "congDanh": "Thi cử đỗ đạt cao, các dự án sáng tạo/kỹ thuật nhận đánh giá xuất sắc.",
+      "taiLoc": "Kiếm tiền từ chất xám và ý tưởng độc đáo rất thuận lợi.",
+      "tinhDuyen": "Dễ ấn tượng với người thông minh, nói chuyện hợp gu.",
+      "sucKhoe": "Ngủ đủ giấc để não bộ luôn sắc bén."
+    },
+    "advice": "Hãy ghi chép ngay mọi ý tưởng lóe lên — một trong số đó sẽ rất đáng giá trong năm nay.",
+    "luckyColor": "Mực chàm cổ",
+    "luckyNumber": "04 · 24"
+  },
+  {
+    "number": 16,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Cầu Đá Qua Sông",
+    "poem": [
+      "Nước chảy êm đềm dưới nhịp cầu,",
+      "Bước chân vững chãi chẳng âu lo.",
+      "Chuyện cũ khép lại trang nhẹ tênh,",
+      "Bờ bên kia sáng rực màu mơ."
+    ],
+    "summary": "Quẻ chuyển giao êm đẹp: khép lại những điều chưa trọn vẹn của năm cũ để bước sang chương mới nhẹ nhàng hơn hẳn.",
+    "aspects": {
+      "congDanh": "Chuyển đổi vai trò hoặc kết thúc dự án cũ gọn gàng, mở ra cơ hội mới tốt hơn.",
+      "taiLoc": "Các khoản nợ hoặc vướng mắc tài chính nhỏ dần được giải quyết êm xuôi.",
+      "tinhDuyen": "Buông bỏ muộn phiền cũ giúp lòng rộng mở đón yêu thương mới.",
+      "sucKhoe": "Hồi phục nhanh, tinh thần phấn chấn rõ rệt từ mùa xuân."
+    },
+    "advice": "Dọn dẹp lại góc phòng và danh sách việc cần làm để đón luồng sinh khí mới.",
+    "luckyColor": "Xám khói đá",
+    "luckyNumber": "06 · 26"
+  },
+  {
+    "number": 17,
+    "rank": "Trung Cát",
+    "tier": "trung-cat",
+    "title": "Bếp Hồng Bánh Chưng",
+    "poem": [
+      "Lửa ấm thâu đêm nấu bánh xanh,",
+      "Quây quần kể chuyện rộn năm canh.",
+      "Niềm vui chẳng ở nơi xa lạ,",
+      "Ngay tại bàn ăn có người lành."
+    ],
+    "summary": "Quẻ ấm áp tình thân và bạn bè. Sự gắn kết sẽ tiếp thêm cho bạn rất nhiều động lực trong năm Đinh Mùi.",
+    "aspects": {
+      "congDanh": "Làm việc nhóm đạt hiệu quả cao hơn làm một mình.",
+      "taiLoc": "Bình ổn; chi cho gia đình và trải nghiệm đáng giá mang lại nhiều niềm vui.",
+      "tinhDuyen": "Ngọt ngào, gần gũi, thích hợp cho những buổi hẹn hò ấm cúng.",
+      "sucKhoe": "Tốt; ưu tiên bữa ăn tự nấu ấm bụng."
+    },
+    "advice": "Đừng ôm hết mọi việc một mình — khi cần cứ mở lời, mọi người rất sẵn lòng giúp bạn.",
+    "luckyColor": "Xanh lá dong",
+    "luckyNumber": "02 · 12"
+  },
+  {
+    "number": 18,
+    "rank": "Đại Cát",
+    "tier": "dai-cat",
+    "title": "Phượng Hoàng Hướng Dương",
+    "poem": [
+      "Vượt qua mây xám đón bình minh,",
+      "Đôi cánh rực vàng sáng lung linh.",
+      "Đứng dậy hiên ngang sau giông gió,",
+      "Trời cao rộng mở thỏa tâm mình."
+    ],
+    "summary": "Quẻ hồi sinh mạnh mẽ! Nếu năm cũ từng có lúc chững lại, thì năm 2027 là màn trở lại ngoạn mục nhất của bạn.",
+    "aspects": {
+      "congDanh": "Bật tăng mạnh mẽ, chứng minh năng lực khiến nhiều người bất ngờ.",
+      "taiLoc": "Khởi sắc rõ từ quý II trở đi, bù đắp xứng đáng cho thời gian trước.",
+      "tinhDuyen": "Tự tin tỏa sáng khiến bạn trở nên cuốn hút hơn bao giờ hết.",
+      "sucKhoe": "Sinh lực dồi dào, rất hợp bắt đầu một thói quen rèn luyện thể thao mới."
+    },
+    "advice": "Tin vào trực giác và sự kiên cường của bản thân — bạn mạnh mẽ hơn bạn nghĩ rất nhiều.",
+    "luckyColor": "Cam hoàng hôn",
+    "luckyNumber": "09 · 29"
+  },
+  {
+    "number": 19,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Mây Lành Hội Tụ",
+    "poem": [
+      "Ngũ sắc mây lành vờn đỉnh non,",
+      "Người xa tìm đến chuyện vuông tròn.",
+      "Hợp tác đồng tâm sinh đại lợi,",
+      "Đường xuân rộng mở bước son son."
+    ],
+    "summary": "Quẻ hợp tác đắc lợi: bắt tay cùng đúng người sẽ nhân đôi sức mạnh và niềm vui.",
+    "aspects": {
+      "congDanh": "Dự án chung, kinh doanh hoặc hoạt động câu lạc bộ phát triển thuận lợi.",
+      "taiLoc": "Có lộc chia sẻ từ công việc cộng tác, đôi bên cùng có lợi.",
+      "tinhDuyen": "Hòa hợp quan điểm, dễ tìm được tiếng nói chung.",
+      "sucKhoe": "Vui vẻ, ít căng thẳng nhờ có người san sẻ."
+    },
+    "advice": "Chủ động giữ liên lạc với những người bạn giỏi và tích cực quanh bạn.",
+    "luckyColor": "Vàng hổ phách",
+    "luckyNumber": "05 · 15"
+  },
+  {
+    "number": 20,
+    "rank": "Tiểu Cát",
+    "tier": "tieu-cat",
+    "title": "Suối Mát Đá Trong",
+    "poem": [
+      "Nước suối róc rách chảy qua khe,",
+      "Gột rửa ưu tư buổi giao mùa.",
+      "Sống giản đơn mà tâm tự tại,",
+      "Chẳng cần so đo vẫn dư thừa."
+    ],
+    "summary": "Quẻ thanh lọc tâm trí: càng tối giản những mối bận tâm không cần thiết, năm 2027 của bạn càng nhẹ nhàng và hiệu quả.",
+    "aspects": {
+      "congDanh": "Tập trung vào 1–2 mục tiêu mũi nhọn sẽ đem lại kết quả tốt hơn ôm đồm.",
+      "taiLoc": "Cắt giảm vài thói quen chi tiêu nhỏ sẽ giúp bạn dư ra khoản khá bất ngờ.",
+      "tinhDuyen": "Chân thật, không màu mè; cảm giác thoải mái là thước đo chuẩn nhất.",
+      "sucKhoe": "Rất tốt nếu giảm thời gian lướt mạng khuya."
+    },
+    "advice": "Học cách nói 'không' thật nhẹ nhàng với những việc làm bạn kiệt sức.",
+    "luckyColor": "Xanh ngọc bích",
+    "luckyNumber": "01 · 10"
+  },
+  {
+    "number": 21,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Chuông Chùa Ban Mai",
+    "poem": [
+      "Sớm mai chuông đổ vọng sườn đồi,",
+      "Sương tan nắng ấm rọi muôn nơi.",
+      "Bình an che chở từng bước nhỏ,",
+      "Vạn sự hanh thông đẹp ý trời."
+    ],
+    "summary": "Quẻ bình an hộ mệnh: gặp hung hóa cát, mọi trục trặc nhỏ trên đường đều bất ngờ có người giúp đỡ hoặc tự qua nhanh.",
+    "aspects": {
+      "congDanh": "Thuận buồm xuôi gió, deadline sát nút vẫn kịp hoàn thành chỉn chu.",
+      "taiLoc": "Ổn định, giữ được tiền và ít gặp rủi ro bất ngờ.",
+      "tinhDuyen": "Bình yên, tin tưởng, tạo cảm giác an toàn cho nhau.",
+      "sucKhoe": "Khỏe mạnh, ít ốm vặt."
+    },
+    "advice": "Giữ tâm thái biết ơn mỗi ngày, may mắn nhỏ sẽ nối đuôi nhau tìm tới.",
+    "luckyColor": "Vàng đồng cổ",
+    "luckyNumber": "07 · 30"
+  },
+  {
+    "number": 22,
+    "rank": "Đại Cát",
+    "tier": "dai-cat",
+    "title": "Tùng Bách Trường Xuân",
+    "poem": [
+      "Bốn mùa cây tùng vẫn xanh tươi,",
+      "Sức bền vượt trội giữa muôn người.",
+      "Sự nghiệp vững vàng thân khang kiện,",
+      "Hạnh phúc dài lâu nở nụ cười."
+    ],
+    "summary": "Quẻ trường thọ, bền vững và sức khỏe dồi dào — nền tảng vàng để làm nên chuyện lớn đường dài.",
+    "aspects": {
+      "congDanh": "Xây dựng được vị thế chắc chắn, khó ai thay thế được giá trị của bạn.",
+      "taiLoc": "Tài sản tích lũy tăng đều, hướng tới tự do tài chính vững chắc.",
+      "tinhDuyen": "Lâu bền, sâu sắc, càng ở cạnh nhau càng thấy quý.",
+      "sucKhoe": "Đỉnh cao! Rất hợp nâng cấp thể lực và lối sống lành mạnh."
+    },
+    "advice": "Đầu tư cho sức khỏe và những mối quan hệ chất lượng — đó là khoản lãi lớn nhất.",
+    "luckyColor": "Xanh thông đậm",
+    "luckyNumber": "08 · 32"
+  },
+  {
+    "number": 23,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Hồng Đào Hé Nụ",
+    "poem": [
+      "Cành đào chúm chím đón xuân sang,",
+      "Má ửng niềm vui nét dịu dàng.",
+      "Hữu duyên thiên lý năng tương ngộ,",
+      "Một khúc tình ca vọng rộn ràng."
+    ],
+    "summary": "Quẻ đào hoa cát lành! Vượng mạnh về tình cảm, sự yêu mến của mọi người và những khoảnh khắc ngọt ngào.",
+    "aspects": {
+      "congDanh": "Khéo ăn nói và thiện cảm cá nhân giúp công việc trôi chảy bất ngờ.",
+      "taiLoc": "Có lộc từ quà tặng, người yêu mến hoặc khách hàng quen.",
+      "tinhDuyen": "Cực kỳ khởi sắc! Người độc thân dễ rung động đẹp, người có đôi thêm mặn nồng.",
+      "sucKhoe": "Tâm trạng vui vẻ giúp thần thái rạng rỡ hẳn lên."
+    },
+    "advice": "Cứ là chính mình một cách chân thành và rạng rỡ nhất — sức hút nằm ngay ở đó.",
+    "luckyColor": "Hồng đào",
+    "luckyNumber": "02 · 14"
+  },
+  {
+    "number": 24,
+    "rank": "Trung Cát",
+    "tier": "trung-cat",
+    "title": "Thuyền Nhỏ Thuận Dòng",
+    "poem": [
+      "Khua nhẹ mái chèo xuôi bến mơ,",
+      "Sóng êm gió mát lượn ven bờ.",
+      "Chẳng cần gắng sức ngược con nước,",
+      "Lựa thế mà đi đẹp bất ngờ."
+    ],
+    "summary": "Quẻ của sự thông minh và biết chọn thời điểm. Làm việc thông minh thay vì chỉ cố sức sẽ giúp bạn nhàn hơn mà kết quả cao hơn.",
+    "aspects": {
+      "congDanh": "Tận dụng công cụ mới và quy trình gọn giúp tiết kiệm nửa thời gian.",
+      "taiLoc": "Vừa đủ vui vẻ, có thể kiếm thêm từ kỹ năng sẵn có.",
+      "tinhDuyen": "Cứ để mọi thứ diễn ra tự nhiên, đừng gượng ép.",
+      "sucKhoe": "Tránh ôm việc quá khuya, nghỉ ngơi đúng lúc."
+    },
+    "advice": "Tìm cách làm thông minh hơn thay vì chỉ cố làm nhiều giờ hơn.",
+    "luckyColor": "Xanh thủy mặc",
+    "luckyNumber": "06 · 12"
+  },
+  {
+    "number": 25,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Trống Hội Đầu Xuân",
+    "poem": [
+      "Tùng dinh trống hội rộn sân làng,",
+      "Khí thế hừng lên đón nắng vàng.",
+      "Hào hứng tiên phong làm chuyện mới,",
+      "Một năm sôi nổi thật huy hoàng."
+    ],
+    "summary": "Năm của năng lượng sôi nổi, sự chủ động và nhiều kỷ niệm đáng nhớ cùng hội bạn bè.",
+    "aspects": {
+      "congDanh": "Khởi xướng ý tưởng mới sẽ được hưởng ứng nhiệt tình.",
+      "taiLoc": "Tiền vào mạnh vào các dịp cao điểm, năng động là có lộc.",
+      "tinhDuyen": "Tràn đầy tiếng cười, thích hợp cùng nhau thử nhiều trải nghiệm mới.",
+      "sucKhoe": "Tràn trề nhiệt huyết; nhớ giữ giọng và ngủ bù sau các cuộc vui."
+    },
+    "advice": "Đừng chần chừ quá lâu — đôi khi bắt tay làm luôn lại ra kết quả đẹp nhất.",
+    "luckyColor": "Đỏ son tươi",
+    "luckyNumber": "01 · 27"
+  },
+  {
+    "number": 26,
+    "rank": "Tiểu Cát",
+    "tier": "tieu-cat",
+    "title": "Trăng Non Đầu Tháng",
+    "poem": [
+      "Vầng trăng lưỡi liềm khẽ nhô cao,",
+      "Từng đêm tròn dần giữa trời sao.",
+      "Chuyện vui mới chỉ là khúc dạo,",
+      "Càng về cuối năm càng ngọt ngào."
+    ],
+    "summary": "Vận khí tăng tiến dần theo thời gian: đầu năm êm ả chuẩn bị, nửa cuối năm 2027 sẽ gặt hái rõ rệt hơn.",
+    "aspects": {
+      "congDanh": "Khởi đầu chậm rãi nhưng càng về quý III–IV càng nhiều điểm sáng.",
+      "taiLoc": "Nên giữ kỷ luật tiết kiệm đầu năm để nắm bắt cơ hội cuối năm.",
+      "tinhDuyen": "Từ quen biết nhẹ nhàng dần nảy nở thành sự gắn bó bền lâu.",
+      "sucKhoe": "Ổn định, giữ ấm khi giao mùa."
+    },
+    "advice": "Đừng sốt ruột nếu đầu năm mọi thứ hơi chậm — phần hay nhất nằm ở nửa sau!",
+    "luckyColor": "Bạc ánh trăng",
+    "luckyNumber": "03 · 15"
+  },
+  {
+    "number": 27,
+    "rank": "Đại Cát",
+    "tier": "dai-cat",
+    "title": "Song Hỷ Lâm Môn",
+    "poem": [
+      "Tin vui chưa dứt lại thêm tin,",
+      "Cửa nhà rộng mở đón an bình.",
+      "Hai niềm hạnh phúc cùng gõ cửa,",
+      "Đinh Mùi rực rỡ thỏa ân tình."
+    ],
+    "summary": "Quẻ song hỷ hiếm gặp: rất dễ đón cùng lúc hai niềm vui lớn (công việc và đời sống cá nhân/gia đình).",
+    "aspects": {
+      "congDanh": "Thành tích nổi bật song hành cùng sự ghi nhận xứng đáng.",
+      "taiLoc": "Song lộc — vừa vững nguồn chính vừa có lộc phụ bất ngờ.",
+      "tinhDuyen": "Rộn ràng tin vui, ngập tràn cảm xúc tích cực.",
+      "sucKhoe": "Tinh thần hân hoan giúp cơ thể tràn đầy sinh khí."
+    },
+    "advice": "Mở lòng đón nhận tin vui và đừng quên chụp thật nhiều ảnh lưu giữ năm 2027 này!",
+    "luckyColor": "Đỏ thắm & Vàng kim",
+    "luckyNumber": "02 · 27"
+  },
+  {
+    "number": 28,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Cây Đa Bến Nước",
+    "poem": [
+      "Tán đa rợp mát cả góc trời,",
+      "Chở che lữ khách lúc nghỉ ngơi.",
+      "Tấm lòng rộng lượng sinh phúc lớn,",
+      "Đi đâu cũng gặp bạn tri âm."
+    ],
+    "summary": "Bạn là điểm tựa đáng tin cậy trong mắt mọi người, và chính sự rộng lượng ấy sẽ đem lại mạng lưới quan hệ vô giá.",
+    "aspects": {
+      "congDanh": "Có tố chất dẫn dắt; dễ trở thành đầu mối quan trọng trong tập thể.",
+      "taiLoc": "Vững chắc, càng giữ chữ tín tài lộc càng chảy về đều.",
+      "tinhDuyen": "Ấm áp, trưởng thành và đáng tin cậy.",
+      "sucKhoe": "Chú ý nghỉ ngơi điều độ, đừng để mình quá tải vì lo cho người khác."
+    },
+    "advice": "Trao đi sự chân thành không tính toán, cuộc đời sẽ trả lại bạn theo cách tuyệt đẹp nhất.",
+    "luckyColor": "Xanh lá già",
+    "luckyNumber": "04 · 28"
+  },
+  {
+    "number": 29,
+    "rank": "Trung Cát",
+    "tier": "trung-cat",
+    "title": "Chợ Tết Đủ Đầy",
+    "poem": [
+      "Phiên chợ đầu năm rộn tiếng cười,",
+      "Hoa tươi bánh ngọt sắc thắm tươi.",
+      "Chẳng thiếu thứ gì tâm hoan hỷ,",
+      "Bốn mùa no ấm phúc đầy vơi."
+    ],
+    "summary": "Một năm đủ đầy, phong phú trải nghiệm và nhiều khoảnh khắc vui vẻ đời thường bên bạn bè.",
+    "aspects": {
+      "congDanh": "Nhiều đầu việc thú vị giúp bạn mở rộng góc nhìn và không bị nhàm chán.",
+      "taiLoc": "Thu chi cân đối, luôn có khoản dự phòng yên tâm.",
+      "tinhDuyen": "Vui tính, dễ tạo bầu không khí thoải mái cho người bên cạnh.",
+      "sucKhoe": "Khỏe khoắn; giữ thói quen ăn sáng đầy đủ."
+    },
+    "advice": "Trân trọng từng niềm vui nhỏ như ly trà ngon hay buổi chiều nắng đẹp.",
+    "luckyColor": "Vàng mơ",
+    "luckyNumber": "05 · 29"
+  },
+  {
+    "number": 30,
+    "rank": "Thượng Cát",
+    "tier": "thuong-cat",
+    "title": "Cầu Vồng Sau Mưa",
+    "poem": [
+      "Mưa rào vừa tạnh nắng bừng lên,",
+      "Bảy sắc cầu vồng vắt núi xanh.",
+      "Lo âu năm cũ tan theo gió,",
+      "Phần thưởng ngọt ngào đón bước chân."
+    ],
+    "summary": "Mọi khó khăn, áp lực hay nỗi buồn cũ đều dừng lại ở năm 2026. Năm mới là khoảng trời quang đãng đầy hy vọng.",
+    "aspects": {
+      "congDanh": "Nút thắt công việc được gỡ bỏ gọn gàng, mọi thứ chạy mượt hơn hẳn.",
+      "taiLoc": "Tài chính sáng sủa dần lên, dễ có khoản thu bù đắp bất ngờ.",
+      "tinhDuyen": "Sau thử thách càng thêm thấu hiểu và gắn bó.",
+      "sucKhoe": "Tinh thần tươi mới, cảm giác nhẹ gánh rõ rệt."
+    },
+    "advice": "Mỉm cười khép lại chuyện cũ — những ngày nắng đẹp nhất đang ở phía trước.",
+    "luckyColor": "Xanh thiên thanh",
+    "luckyNumber": "07 · 30"
+  },
+  {
+    "number": 31,
+    "rank": "Tiểu Cát",
+    "tier": "tieu-cat",
+    "title": "Hương Trầm Ấm Áp",
+    "poem": [
+      "Khói trầm bảng lảng tỏa gian nhà,",
+      "Lòng tĩnh nhìn xuân ghé thềm hoa.",
+      "Giữ tâm an lạc là báu vật,",
+      "Sóng gió bên ngoài tự tránh xa."
+    ],
+    "summary": "Quẻ của sự bình thản nội tâm. Dù xung quanh có bận rộn đến đâu, bạn vẫn giữ được sự cân bằng đáng ngưỡng mộ.",
+    "aspects": {
+      "congDanh": "Làm chắc từng bước, chất lượng cao hơn số lượng.",
+      "taiLoc": "Bình ổn, ít biến động, thích hợp kế hoạch tiết kiệm dài hơi.",
+      "tinhDuyen": "Sâu lắng, ít ồn ào nhưng rất bền chặt.",
+      "sucKhoe": "Tốt; thích hợp thiền nhẹ, nghe nhạc êm hoặc đi dạo buổi sáng."
+    },
+    "advice": "Mỗi tuần hãy dành ít nhất nửa ngày hoàn toàn cho riêng mình để nạp lại năng lượng.",
+    "luckyColor": "Nâu trầm hương",
+    "luckyNumber": "09 · 31"
+  },
+  {
+    "number": 32,
+    "rank": "Đại Cát",
+    "tier": "dai-cat",
+    "title": "Vạn Sự Cát Tường",
+    "poem": [
+      "Trời đất giao hòa mở tiết xuân,",
+      "Pháo hoa rực sáng đón tân niên.",
+      "Cầu tài đắc tài, cầu an đắc,",
+      "Đinh Mùi trọn vẹn một chữ Duyên."
+    ],
+    "summary": "Quẻ viên mãn toàn diện! Phúc – Lộc – Thọ – Duyên đều cân bằng hài hòa trong suốt năm 2027.",
+    "aspects": {
+      "congDanh": "Mọi kế hoạch chính đều tiến triển đúng kỳ vọng, có nhiều cơ hội tỏa sáng.",
+      "taiLoc": "Dồi dào và thuận lợi, có duyên với những món quà hoặc lộc bất ngờ.",
+      "tinhDuyen": "Hài hòa, viên mãn, ngập tràn yêu thương từ gia đình và người thương.",
+      "sucKhoe": "Khỏe mạnh, dẻo dai và luôn giữ được tinh thần lạc quan."
+    },
+    "advice": "Cứ mạnh dạn mơ lớn và sống hết mình cho năm 2027 đáng nhớ nhất!",
+    "luckyColor": "Đỏ son & Vàng kim",
+    "luckyNumber": "08 · 27"
+  }
+]

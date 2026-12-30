@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#273244"/>
+      <stop offset="55%" stop-color="#474657"/>
+      <stop offset="100%" stop-color="#c98f65"/>
+    </linearGradient>
+    <radialGradient id="lanGlow" cx="50%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#f5c25b" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#f5c25b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#sky3)"/>
+  <rect width="600" height="600" fill="url(#lanGlow)"/>
+  <!-- Moon -->
+  <circle cx="300" cy="115" r="44" fill="#f7ebd2" stroke="#1f1b18" stroke-width="5"/>
+  <!-- Old Quarter tiled roofs left & right -->
+  <path d="M0 320 L185 260 L215 310 L215 560 L0 560 Z" fill="#e6cfa3" stroke="#1f1b18" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M0 295 L195 235 L230 285 L0 335 Z" fill="#8d3f2d" stroke="#1f1b18" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M600 305 L405 248 L380 298 L380 560 L600 560 Z" fill="#dfc494" stroke="#1f1b18" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M600 280 L398 222 L365 274 L600 324 Z" fill="#8d3f2d" stroke="#1f1b18" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Windows -->
+  <rect x="46" y="370" width="95" height="92" rx="6" fill="#f4bf55" stroke="#1f1b18" stroke-width="6"/>
+  <path d="M93 370 V462 M46 416 H141" stroke="#1f1b18" stroke-width="5"/>
+  <rect x="448" y="362" width="102" height="96" rx="6" fill="#f4bf55" stroke="#1f1b18" stroke-width="6"/>
+  <path d="M499 362 V458 M448 410 H550" stroke="#1f1b18" stroke-width="5"/>
+  <!-- Cobblestone street -->
+  <path d="M0 560 L215 470 L380 470 L600 560 L600 600 L0 600 Z" fill="#5e5954" stroke="#1f1b18" stroke-width="6"/>
+  <!-- Lantern string across the street -->
+  <path d="M0 175 Q300 265 600 165" fill="none" stroke="#1f1b18" stroke-width="6"/>
+  <!-- 5 festive thick-line lanterns -->
+  <g stroke="#1f1b18" stroke-width="5">
+    <ellipse cx="105" cy="222" rx="30" ry="38" fill="#c83a2b"/>
+    <ellipse cx="205" cy="248" rx="36" ry="44" fill="#e09a32"/>
+    <ellipse cx="300" cy="260" rx="40" ry="50" fill="#c83a2b"/>
+    <ellipse cx="398" cy="245" rx="34" ry="42" fill="#d95232"/>
+    <ellipse cx="496" cy="215" rx="30" ry="38" fill="#e09a32"/>
+  </g>
+  <!-- Lantern tassels -->
+  <g stroke="#c83a2b" stroke-width="4" stroke-linecap="round">
+    <line x1="105" y1="260" x2="105" y2="292"/>
+    <line x1="205" y1="292" x2="205" y2="332"/>
+    <line x1="300" y1="310" x2="300" y2="355"/>
+    <line x1="398" y1="287" x2="398" y2="325"/>
+    <line x1="496" y1="253" x2="496" y2="288"/>
+  </g>
+  <!-- Branch of kapok blossoms entering from top right -->
+  <path d="M600 72 C520 98 465 112 418 148" fill="none" stroke="#1f1b18" stroke-width="9" stroke-linecap="round"/>
+  <g fill="#d63d2d" stroke="#1f1b18" stroke-width="4">
+    <circle cx="430" cy="142" r="14"/><circle cx="468" cy="116" r="16"/><circle cx="515" cy="100" r="14"/>
+  </g>
+</svg>

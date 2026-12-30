@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chúc Mừng Năm Mới 2027 — Đinh Mùi An Khang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Charm:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="stage-countdown">
+  <!-- Screen-reader polite status announcer -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Full-bleed 4-Beat Dark-to-Dawn Painterly World Canvas -->
+  <canvas id="scene-canvas" class="canvas-clickable" aria-label="Bức tranh chúc Tết sơn thủy hoa gạo Đinh Mùi 2027"></canvas>
+
+  <!-- Accessible Glowing Tilted Wax-Sealed Letter anchored under the bare Kapok Tree in the dark -->
+  <button
+    type="button"
+    id="btn-tree-letter"
+    class="tree-letter-btn hidden"
+    aria-label="Mở phong thư phát sáng dưới gốc Cây Hoa Gạo để đón bình minh Xuân 2027"
+  >
+    <span class="tree-letter-callout" id="tree-letter-callout" aria-hidden="true">Có lá thư đang chờ · Chạm mở Xuân</span>
+    <span class="tree-letter-art" id="tree-letter-art" aria-hidden="true"></span>
+  </button>
+
+  <!-- Top Woodblock Floating Bookmark Controls -->
+  <header class="top-bar">
+    <div class="top-badge hidden" id="demo-badge" title="Đang ở chế độ xem thử">
+      <span>Chế độ Xem Thử</span>
+      <button type="button" id="btn-replay-bloom" class="mini-tag-btn">Chạy lại 00:00</button>
+    </div>
+
+    <div class="top-actions">
+      <button
+        type="button"
+        id="btn-sound"
+        class="woodblock-icon-btn"
+        aria-pressed="false"
+        aria-label="Bật hoặc tắt âm thanh Tết"
+      >
+        <span id="sound-icon" class="icon-slot" aria-hidden="true"></span>
+        <span id="sound-label">Bật tiếng</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Spring Masthead (Fades in once user clicks the glowing Letter & Dawn breaks!) -->
+  <div id="spring-title-banner" class="spring-banner hidden" aria-live="polite">
+    <h1 class="folk-title">Chúc Mừng Năm Mới</h1>
+    <p class="folk-subtitle" id="spring-subtitle">Xuân Đinh Mùi 2027 · Vạn Hoa Đua Sắc</p>
+  </div>
+
+  <!-- STAGE 1: ALMANAC COUNTDOWN PLAQUE (Act 1 — Dark Desolate Winter Eve) -->
+  <section id="stage-countdown" class="overlay-stage" aria-label="Đếm ngược Giao Thừa Việt Nam">
+    <div class="almanac-plaque countdown-card">
+      <div class="almanac-inner">
+        <div class="archival-overline">GIỜ CHUẨN VIỆT NAM · UTC+7</div>
+        <h1 class="countdown-heading" id="countdown-title">Đếm Ngược Giao Thừa 2027</h1>
+        <p class="countdown-target-label" id="countdown-target-label">Giao Thừa Tết Nguyên Đán Đinh Mùi 2027</p>
+
+        <div class="clock-grid" role="timer" aria-live="off">
+          <div class="clock-tile">
+            <span class="clock-num" id="cd-days">00</span>
+            <span class="clock-unit">Ngày</span>
+          </div>
+          <div class="clock-sep" aria-hidden="true">:</div>
+          <div class="clock-tile">
+            <span class="clock-num" id="cd-hours">00</span>
+            <span class="clock-unit">Giờ</span>
+          </div>
+          <div class="clock-sep" aria-hidden="true">:</div>
+          <div class="clock-tile">
+            <span class="clock-num" id="cd-mins">00</span>
+            <span class="clock-unit">Phút</span>
+          </div>
+          <div class="clock-sep" aria-hidden="true">:</div>
+          <div class="clock-tile">
+            <span class="clock-num" id="cd-secs">00</span>
+            <span class="clock-unit">Giây</span>
+          </div>
+        </div>
+
+        <!-- Appears automatically at 00:00:00 so user clicks cleanly into Stage 2 (Req #4) -->
+        <div id="midnight-enter-bar" class="midnight-enter-bar hidden">
+          <button type="button" id="btn-enter-midnight" class="ink-btn ink-btn-vermilion">
+            Đã Điểm 00:00 Giao Thừa — Bước Vào Đêm Xuân →
+          </button>
+        </div>
+
+        <form id="guest-name-form" class="guest-name-form">
+          <label for="guest-name-input" class="guest-label">Ký tên để lá thư xuân gọi đúng tên cậu:</label>
+          <div class="guest-input-row">
+            <input id="guest-name-input" type="text" maxlength="40" placeholder="Ví dụ: Minh Anh, Tuấn..." autocomplete="name" />
+            <button type="submit" class="ink-btn ink-btn-jade">Lưu tên</button>
+          </div>
+          <p id="guest-name-status" class="guest-status" aria-live="polite"></p>
+        </form>
+
+        <div id="guest-name-saved" class="guest-saved-bar hidden">
+          <span>Thiệp xuân đang chờ: <strong id="guest-saved-display"></strong></span>
+          <button type="button" id="btn-edit-guest-name" class="text-link-btn">Đổi tên</button>
+        </div>
+
+        <div class="sky-interact-row">
+          <span class="sky-hint" id="sky-lantern-hint">Chạm bầu trời đêm để thả đèn trời ước nguyện</span>
+          <button type="button" id="btn-release-lantern" class="micro-ink-btn">
+            <span class="icon-slot" data-icon="lantern" aria-hidden="true"></span>
+            <span>Thả đèn trời</span>
+          </button>
+        </div>
+
+        <div id="localhost-preview-bar" class="localhost-preview-bar hidden">
+          <button type="button" id="btn-fast-forward" class="ink-btn ink-btn-vermilion">
+            Chủ nhà: Xem thử khoảnh khắc 00:00 ngay
+          </button>
+          <a href="/admin" class="ink-btn ink-btn-paper">Bảng Chủ Nhà (/admin)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 2: DARK TREE GROW / GLOWING LETTER / SPRING AWAKENING CUE -->
+  <div id="bloom-caption" class="bloom-caption hidden" aria-live="polite">
+    <span id="bloom-caption-text">Đêm đông tĩnh lặng — Gốc Hoa Gạo cổ thụ đang vươn cành…</span>
+    <button type="button" id="btn-open-letter-fallback" class="mini-tag-btn hidden">Mở lá thư phát sáng →</button>
+  </div>
+
+  <!-- STAGE 3: HANDCRAFTED STATIONERY LETTER (Bức Thư Tay Xuân Đinh Mùi) -->
+  <section id="stage-wish" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wish-heading">
+    <div class="stationery-assembly">
+      <div class="envelope-pocket" aria-hidden="true">
+        <div class="envelope-pocket-lining"></div>
+      </div>
+      <div class="stationery-backing" aria-hidden="true"></div>
+
+      <article class="stationery-sheet">
+        <button type="button" id="btn-dismiss-wish" class="modal-close-x hidden" aria-label="Đóng thư chúc Tết"></button>
+        <div class="letter-botanical" id="letter-botanical" aria-hidden="true"></div>
+
+        <header class="letter-header">
+          <div class="letter-meta-row">
+            <span class="letter-num" id="wish-title-sub">Thư chúc số 01 / 13</span>
+            <span class="letter-dateline">XUÂN ĐINH MÙI · 2027</span>
+          </div>
+          <h2 class="letter-heading" id="wish-heading" tabindex="-1">Thư Chúc Xuân 2027</h2>
+          <div class="letter-double-rule" aria-hidden="true"></div>
+        </header>
+
+        <div class="letter-ruled-paper">
+          <p class="wish-greeting-to" id="wish-greeting-to">Gửi bạn hiền,</p>
+          <p class="wish-body" id="wish-text"></p>
+        </div>
+
+        <footer class="letter-signature-row">
+          <div class="letter-wax-wrap" id="letter-wax-seal" aria-hidden="true"></div>
+          <div class="letter-sign-block">
+            <p class="wish-sign" id="wish-sign">— Gửi từ Tùng Dương · Mùng Một Tết 2027</p>
+            <div class="carved-seal" id="wish-seal" aria-label="Dấu triện">Bình An</div>
+          </div>
+        </footer>
+
+        <p id="wish-error" class="inline-alert hidden" role="alert"></p>
+
+        <div class="modal-actions letter-actions">
+          <button type="button" id="btn-close-wish" class="ink-btn ink-btn-vermilion">
+            Gấp Thư &amp; Xem Ảnh Kỷ Niệm →
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- STAGE 4: CONTINUOUS RIGHT-TO-LEFT SWAYING PHOTO RIBBON GALLERY (20-50 PHOTOS) -->
+  <section id="stage-gallery" class="gallery-stage hidden" aria-label="Dòng ảnh kỷ niệm chạy liên tục">
+    <div class="gallery-ribbons">
+      <div class="marquee-row" id="gallery-marquee-row">
+        <div class="marquee-track marquee-left" id="gallery-track-top"></div>
+      </div>
+    </div>
+
+    <div class="gallery-bottom-bar">
+      <span class="gallery-count" id="gallery-count-badge">5 tấm ảnh kỷ niệm đang chạy</span>
+      <button type="button" id="btn-toggle-marquee" class="micro-ink-btn" aria-pressed="false">
+        <span class="icon-slot" id="marquee-toggle-icon" aria-hidden="true"></span>
+        <span id="marquee-toggle-label">Tạm dừng</span>
+      </button>
+      <button type="button" id="btn-close-gallery" class="ink-btn ink-btn-vermilion">
+        Đóng Ảnh &amp; Gieo Quẻ Đầu Xuân →
+      </button>
+    </div>
+  </section>
+
+  <!-- Archival Photo Lightbox -->
+  <div id="photo-lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="almanac-plaque lightbox-card">
+      <button type="button" id="lightbox-close" class="modal-close-x" aria-label="Đóng ảnh"></button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-footer">
+        <button type="button" id="lightbox-prev" class="ink-btn ink-btn-paper">← Trước</button>
+        <div class="lightbox-meta">
+          <p id="lightbox-caption"></p>
+          <span id="lightbox-counter"></span>
+        </div>
+        <button type="button" id="lightbox-next" class="ink-btn ink-btn-paper">Sau →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 5: TEMPLE FORTUNE RITUAL (5A) & CEREMONIAL LACQUER LÌ XÌ TRAY (5B) -->
+  <section id="stage-fortune-lixi" class="modal-backdrop backdrop-temple hidden" role="dialog" aria-modal="true" aria-label="Gieo quẻ đầu xuân và rút lì xì">
+    <div id="revisit-ritual-bar" class="revisit-ritual-bar hidden">
+      <div class="revisit-tabs" role="tablist" aria-label="Chuyển đổi Quẻ và Lì xì">
+        <button type="button" role="tab" id="tab-revisit-fortune" class="revisit-tab is-active" aria-selected="true">Lá Xăm Đầu Xuân</button>
+        <button type="button" role="tab" id="tab-revisit-lixi" class="revisit-tab" aria-selected="false">Phiếu Lộc Lì Xì</button>
+      </div>
+      <button type="button" id="btn-dismiss-ritual" class="modal-close-x revisit-close" aria-label="Quay lại đêm pháo hoa"></button>
+    </div>
+
+    <!-- 5A: Temple Fortune Ritual & Decorated Manuscript Scroll -->
+    <div id="panel-fortune" class="ritual-panel">
+      <div id="fortune-shaker-view" class="shrine-shaker-stage">
+        <p class="shrine-overline">GIEO QUẺ ĐẦU XUÂN ĐINH MÙI · 2027</p>
+        <h2 class="shrine-title" tabindex="-1">Xin Xăm Bói Quẻ Đầu Năm</h2>
+        <p class="shaker-desc" id="shaker-desc">Thành tâm nghĩ về điều cậu mong ước năm mới, bấm ống xăm và chờ thẻ xăm hiển linh.</p>
+
+        <div class="bamboo-shaker" id="bamboo-shaker" aria-hidden="true">
+          <div id="shaker-svg-slot" class="shaker-svg-slot"></div>
+        </div>
+
+        <p id="fortune-status-live" class="shrine-live-cue" aria-live="polite"></p>
+        <p id="fortune-error" class="inline-alert inline-alert-dark hidden" role="alert"></p>
+
+        <div class="shrine-controls">
+          <button type="button" id="btn-shake-fortune" class="ink-btn ink-btn-gold-foil">
+            Lắc Ống Xăm Gieo Quẻ
+          </button>
+          <button type="button" id="btn-enable-motion" class="text-link-btn text-link-light hidden">
+            Bật cảm biến lắc điện thoại (iOS)
+          </button>
+        </div>
+      </div>
+
+      <!-- Phase 2: Traditional Temple Manuscript surrounded by 4 handcrafted Tết Folk Corner Ornaments (Req #11!) -->
+      <div id="fortune-result-view" class="manuscript-stage-wrap hidden">
+        <div class="manuscript-ornament orn-tl" id="orn-top-left" aria-hidden="true"></div>
+        <div class="manuscript-ornament orn-tr" id="orn-top-right" aria-hidden="true"></div>
+        <div class="manuscript-ornament orn-bl" id="orn-bottom-left" aria-hidden="true"></div>
+        <div class="manuscript-ornament orn-br" id="orn-bottom-right" aria-hidden="true"></div>
+
+        <article class="temple-manuscript">
+          <div class="manuscript-frame">
+            <header class="manuscript-masthead">
+              <div class="masthead-col masthead-era">
+                <span>XUÂN ĐINH MÙI</span>
+                <strong>2027</strong>
+              </div>
+              <div class="masthead-col masthead-number">
+                <span id="fortune-number">QUẺ SỐ 01</span>
+              </div>
+              <div class="masthead-col masthead-stamp">
+                <span class="temple-rank-stamp" id="fortune-rank">Đại Cát</span>
+              </div>
+            </header>
+
+            <h3 class="manuscript-title" id="fortune-title" tabindex="-1"></h3>
+
+            <blockquote class="manuscript-poem" id="fortune-poem"></blockquote>
+
+            <p class="manuscript-summary">
+              <span class="summary-lead">Tổng luận:</span>
+              <span id="fortune-summary"></span>
+            </p>
+
+            <div class="aspect-tabs-mobile" role="tablist" aria-label="Bốn phương diện giải quẻ">
+              <button type="button" role="tab" class="aspect-tab is-active" data-aspect="congDanh" aria-selected="true">Công danh</button>
+              <button type="button" role="tab" class="aspect-tab" data-aspect="taiLoc" aria-selected="false">Tài lộc</button>
+              <button type="button" role="tab" class="aspect-tab" data-aspect="tinhDuyen" aria-selected="false">Tình duyên</button>
+              <button type="button" role="tab" class="aspect-tab" data-aspect="sucKhoe" aria-selected="false">Sức khỏe</button>
+            </div>
+
+            <dl class="temple-ledger" id="temple-ledger">
+              <div class="ledger-row is-mobile-active" data-aspect="congDanh">
+                <dt><span class="woodblock-lozenge" aria-hidden="true"></span>Công danh</dt>
+                <dd id="aspect-congdanh"></dd>
+              </div>
+              <div class="ledger-row" data-aspect="taiLoc">
+                <dt><span class="woodblock-lozenge" aria-hidden="true"></span>Tài lộc</dt>
+                <dd id="aspect-tailoc"></dd>
+              </div>
+              <div class="ledger-row" data-aspect="tinhDuyen">
+                <dt><span class="woodblock-lozenge" aria-hidden="true"></span>Tình duyên</dt>
+                <dd id="aspect-tinhduyen"></dd>
+              </div>
+              <div class="ledger-row" data-aspect="sucKhoe">
+                <dt><span class="woodblock-lozenge" aria-hidden="true"></span>Sức khỏe</dt>
+                <dd id="aspect-suckhoe"></dd>
+              </div>
+            </dl>
+
+            <footer class="manuscript-colophon">
+              <p class="colophon-advice">
+                <strong>Lời khuyên đầu xuân:</strong> <span id="fortune-advice"></span>
+              </p>
+              <div class="colophon-meta">
+                <span>Màu cát tường: <strong id="fortune-color"></strong></span>
+                <span>Số may mắn: <strong id="fortune-lucky-num"></strong></span>
+              </div>
+            </footer>
+
+            <div class="modal-actions manuscript-actions">
+              <button type="button" id="btn-go-lixi" class="ink-btn ink-btn-vermilion">
+                Thỉnh Lộc Xuân · Rút Bao Lì Xì →
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 5B: Ceremonial Lacquer Tray & Non-Overlapping Zero-Conflict Fan of 6 Woodblock Envelopes -->
+    <div id="panel-lixi" class="ritual-panel hidden">
+      <div id="lixi-pick-view" class="lixi-lacquer-stage">
+        <div class="lacquer-tray-frame">
+          <p class="shrine-overline">LỘC ĐẦU XUÂN · CHỌN MỘT BAO DUY NHẤT</p>
+          <h2 class="shrine-title" tabindex="-1">Rút Thăm Lì Xì Đinh Mùi 2027</h2>
+          <p class="lixi-odds-note">Mệnh giá ngẫu nhiên 5k · 10k · 20k · 50k — Chạm bao hỷ sự cậu thấy có duyên nhất</p>
+
+          <div class="lixi-fan-spread" id="envelope-grid" role="group" aria-label="Sáu bao lì xì mộc bản đầu xuân"></div>
+
+          <p id="lixi-status-live" class="shrine-live-cue" aria-live="polite"></p>
+          <p id="lixi-error" class="inline-alert inline-alert-dark hidden" role="alert"></p>
+        </div>
+      </div>
+
+      <!-- Phase 2: Gilded Imperial Lộc Xuân Certificate with Direct Facebook Claim Button (Req #13!) -->
+      <div id="lixi-result-view" class="lixi-result hidden">
+        <article class="loc-xuan-certificate">
+          <div class="cert-filigree-border">
+            <div id="lixi-preview-strip" class="cert-demo-strip hidden">BẢN XEM THỬ TRƯỚC GIAO THỪA · MÃ DEMO</div>
+            <div class="ticket-header">PHIẾU LỘC ĐẦU XUÂN · ĐINH MÙI 2027</div>
+            <div class="ticket-amount" id="lixi-amount" tabindex="-1">20.000đ</div>
+            <p class="ticket-blessing" id="lixi-blessing"></p>
+
+            <!-- Direct Facebook Contact CTA (Safe & Convenient Claim Flow — Req #13!) -->
+            <div class="fb-claim-block">
+              <a
+                id="btn-contact-facebook"
+                href="https://web.facebook.com/tung.duong.1301"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ink-btn ink-btn-gold-foil fb-claim-btn"
+              >
+                <span class="icon-slot" data-icon="facebook" aria-hidden="true"></span>
+                <span>Nhắn Facebook Nhận Lì Xì Ngay →</span>
+              </a>
+              <div class="ticket-ref-line">
+                <span>Mã lưu đối chiếu:</span>
+                <strong id="lixi-ticket-code">LIXI-2027-XXXXXX</strong>
+              </div>
+            </div>
+
+            <p class="ticket-note" id="lixi-note">
+              Chụp màn hình phiếu lộc này và bấm nút trên để nhắn Facebook cho chủ nhà nhận lì xì trực tiếp cho tiện và an toàn nhé!
+            </p>
+            <span class="cert-stamp" aria-hidden="true">LỘC XUÂN</span>
+          </div>
+        </article>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-go-finale" class="ink-btn ink-btn-vermilion">
+            Mở Đêm Hội Pháo Hoa 2027 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 6: ILLUMINATED FESTIVAL FINALE & FIREWORKS 2027 -->
+  <section id="stage-finale" class="finale-stage hidden" aria-live="polite">
+    <div class="finale-banner">
+      <div class="finale-seal">XUÂN ĐINH MÙI · 2027</div>
+      <h1 class="finale-title">Chúc Mừng Năm Mới 2027</h1>
+      <p class="finale-subtitle" id="finale-personal-msg">Vạn Sự Như Ý · An Khang Thịnh Vượng</p>
+      <p class="finale-tap-hint" id="finale-tap-hint">Chạm bất kỳ đâu trên bầu trời đêm để tự bắn thêm pháo hoa</p>
+    </div>
+
+    <nav class="finale-dock" aria-label="Xem lại kỷ niệm và lưu thiệp">
+      <button type="button" id="btn-reopen-wish" class="dock-btn">
+        <span class="icon-slot" data-icon="letter" aria-hidden="true"></span>
+        <span>Thư chúc</span>
+      </button>
+      <button type="button" id="btn-reopen-gallery" class="dock-btn">
+        <span class="icon-slot" data-icon="gallery" aria-hidden="true"></span>
+        <span>Ảnh Tết</span>
+      </button>
+      <button type="button" id="btn-reopen-fortune" class="dock-btn">
+        <span class="icon-slot" data-icon="fortune" aria-hidden="true"></span>
+        <span>Quẻ &amp; Lì xì</span>
+      </button>
+      <button type="button" id="btn-launch-firework" class="dock-btn">
+        <span class="icon-slot" data-icon="firework" aria-hidden="true"></span>
+        <span>Bắn pháo</span>
+      </button>
+      <button type="button" id="btn-download-postcard" class="dock-btn dock-btn-gold">
+        <span class="icon-slot" data-icon="download" aria-hidden="true"></span>
+        <span id="download-postcard-label">Lưu thiệp</span>
+      </button>
+    </nav>
+  </section>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

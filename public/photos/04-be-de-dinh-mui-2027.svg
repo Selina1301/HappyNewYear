@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6efe2"/>
+      <stop offset="100%" stop-color="#e8dcc6"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg4)"/>
+  <!-- Misty ink hills -->
+  <path d="M0 390 Q110 260 220 355 T430 330 T600 375 L600 460 L0 460 Z" fill="#8b9990" opacity="0.45"/>
+  <circle cx="455" cy="135" r="56" fill="#d94e3a" opacity="0.82" stroke="#1f1b18" stroke-width="5"/>
+  <!-- Ground horizon -->
+  <path d="M0 455 Q300 442 600 458 L600 600 L0 600 Z" fill="#d5c6ab"/>
+  <path d="M0 455 Q300 442 600 458" fill="none" stroke="#1f1b18" stroke-width="8"/>
+  <!-- Thick-line chibi Goat 2027 (Đinh Mùi) -->
+  <g transform="translate(300 375)">
+    <!-- Body -->
+    <ellipse cx="0" cy="24" rx="76" ry="56" fill="#fbf7ef" stroke="#1f1b18" stroke-width="7"/>
+    <!-- Legs -->
+    <rect x="-54" y="64" width="20" height="44" rx="8" fill="#fbf7ef" stroke="#1f1b18" stroke-width="6"/>
+    <rect x="-18" y="68" width="20" height="42" rx="8" fill="#fbf7ef" stroke="#1f1b18" stroke-width="6"/>
+    <rect x="20" y="68" width="20" height="42" rx="8" fill="#fbf7ef" stroke="#1f1b18" stroke-width="6"/>
+    <rect x="46" y="62" width="20" height="44" rx="8" fill="#fbf7ef" stroke="#1f1b18" stroke-width="6"/>
+    <!-- Red festive scarf & golden bell -->
+    <path d="M-54 -14 Q0 18 52 -12 L42 18 Q0 42 -42 16 Z" fill="#c83a2b" stroke="#1f1b18" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="0" cy="26" r="14" fill="#e5b140" stroke="#1f1b18" stroke-width="5"/>
+    <!-- Head -->
+    <ellipse cx="0" cy="-58" rx="68" ry="56" fill="#fbf7ef" stroke="#1f1b18" stroke-width="7"/>
+    <!-- Ears -->
+    <ellipse cx="-72" cy="-64" rx="26" ry="14" transform="rotate(-18 -72 -64)" fill="#fbf7ef" stroke="#1f1b18" stroke-width="6"/>
+    <ellipse cx="72" cy="-64" rx="26" ry="14" transform="rotate(18 72 -64)" fill="#fbf7ef" stroke="#1f1b18" stroke-width="6"/>
+    <!-- Curved golden-brown horns -->
+    <path d="M-28 -108 C-46 -152 -82 -144 -66 -112" fill="none" stroke="#b98646" stroke-width="14" stroke-linecap="round"/>
+    <path d="M-28 -108 C-46 -152 -82 -144 -66 -112" fill="none" stroke="#1f1b18" stroke-width="5" stroke-linecap="round"/>
+    <path d="M28 -108 C46 -152 82 -144 66 -112" fill="none" stroke="#b98646" stroke-width="14" stroke-linecap="round"/>
+    <path d="M28 -108 C46 -152 82 -144 66 -112" fill="none" stroke="#1f1b18" stroke-width="5" stroke-linecap="round"/>
+    <!-- Fluffy tuft -->
+    <path d="M-20 -112 C-12 -134 14 -134 22 -110" fill="#fbf7ef" stroke="#1f1b18" stroke-width="6"/>
+    <!-- Happy eyes, blush & smile -->
+    <path d="M-32 -62 Q-22 -74 -12 -62" fill="none" stroke="#1f1b18" stroke-width="6" stroke-linecap="round"/>
+    <path d="M12 -62 Q22 -74 32 -62" fill="none" stroke="#1f1b18" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-38" cy="-44" r="10" fill="#ea8a7e" opacity="0.65"/>
+    <circle cx="38" cy="-44" r="10" fill="#ea8a7e" opacity="0.65"/>
+    <path d="M-10 -38 Q0 -26 10 -38" fill="none" stroke="#1f1b18" stroke-width="5" stroke-linecap="round"/>
+    <!-- Holding red Li Xi envelope -->
+    <g transform="translate(68 -6) rotate(12)">
+      <rect x="0" y="0" width="46" height="64" rx="7" fill="#c83a2b" stroke="#1f1b18" stroke-width="5"/>
+      <path d="M0 16 Q23 30 46 16" fill="none" stroke="#e5b140" stroke-width="4"/>
+      <circle cx="23" cy="34" r="9" fill="#e5b140" stroke="#1f1b18" stroke-width="3"/>
+    </g>
+  </g>
+  <!-- Drifting red petals -->
+  <g fill="#c83a2b" stroke="#1f1b18" stroke-width="3">
+    <ellipse cx="120" cy="140" rx="10" ry="6" transform="rotate(28 120 140)"/>
+    <ellipse cx="176" cy="215" rx="9" ry="5" transform="rotate(-22 176 215)"/>
+    <ellipse cx="485" cy="255" rx="11" ry="6" transform="rotate(35 485 255)"/>
+    <ellipse cx="520" cy="180" rx="8" ry="5" transform="rotate(-30 520 180)"/>
+  </g>
+</svg>
