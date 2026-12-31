@@ -8,10 +8,10 @@ import crypto from 'node:crypto';
  * - 50.000đ : 15% (buckets 85..99)
  */
 export const LIXI_TIERS = Object.freeze([
-  { amount: 5000, weight: 15, label: '5.000đ', blessing: 'Ngũ Phúc Lâm Môn — Nhỏ mà có võ, lộc đầu xuân đỏ thắm!' },
-  { amount: 10000, weight: 35, label: '10.000đ', blessing: 'Thập Toàn Thập Mỹ — Tròn đầy viên mãn suốt năm Đinh Mùi!' },
-  { amount: 20000, weight: 35, label: '20.000đ', blessing: 'Song Hỷ Phát Tài — Nhân đôi niềm vui, nhân đôi may mắn!' },
-  { amount: 50000, weight: 15, label: '50.000đ', blessing: 'Đại Cát Đại Lợi — Trúng giải Độc Đắc Lì Xì 2027, quá đỉnh!' }
+  Object.freeze({ amount: 5000, weight: 15, label: '5.000đ', blessing: 'Ngũ Phúc Lâm Môn — Nhỏ mà có võ, lộc đầu xuân đỏ thắm!' }),
+  Object.freeze({ amount: 10000, weight: 35, label: '10.000đ', blessing: 'Thập Toàn Thập Mỹ — Tròn đầy viên mãn suốt năm Đinh Mùi!' }),
+  Object.freeze({ amount: 20000, weight: 35, label: '20.000đ', blessing: 'Song Hỷ Phát Tài — Nhân đôi niềm vui, nhân đôi may mắn!' }),
+  Object.freeze({ amount: 50000, weight: 15, label: '50.000đ', blessing: 'Đại Cát Đại Lợi — Trúng giải Độc Đắc Lì Xì 2027, quá đỉnh!' })
 ]);
 
 export function selectLixiTierFromRoll(roll) {
@@ -33,24 +33,36 @@ export function drawLixiTier() {
   return { ...selectLixiTierFromRoll(roll), roll };
 }
 
-const TICKET_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+export const TICKET_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+
+function randomTicketSuffix(length = 6) {
+  let suffix = '';
+  for (let i = 0; i < length; i += 1) {
+    suffix += TICKET_ALPHABET[crypto.randomInt(0, TICKET_ALPHABET.length)];
+  }
+  return suffix;
+}
 
 export function generateTicketCode(existingCodes = new Set(), prefix = 'LIXI-2027') {
   for (let attempt = 0; attempt < 50; attempt += 1) {
-    let suffix = '';
-    for (let i = 0; i < 6; i += 1) {
-      suffix += TICKET_ALPHABET[crypto.randomInt(0, TICKET_ALPHABET.length)];
-    }
-    const code = `${prefix}-${suffix}`;
+    const code = `${prefix}-${randomTicketSuffix(6)}`;
     if (!existingCodes.has(code)) {
       return code;
     }
   }
-  return `${prefix}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+  return `${prefix}-${randomTicketSuffix(6)}`;
 }
 
 export function generatePreviewSecret() {
-  return crypto.randomBytes(9).toString('base64url');
+  return crypto.randomBytes(16).toString('base64url');
+}
+
+export function generateShortId() {
+  return crypto.randomBytes(4).toString('hex').toUpperCase();
+}
+
+export function generateHmacKey() {
+  return crypto.randomBytes(32).toString('hex');
 }
 
 export function shuffleCrypto(items) {

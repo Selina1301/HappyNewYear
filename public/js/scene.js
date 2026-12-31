@@ -20,6 +20,7 @@
 
 import { KapokTree } from './tree.js';
 import { FireworksEngine } from './fireworks.js';
+import { seededRand, lerp, smoothstep } from './utils/math.js';
 import {
   drawArtisanalFolkTrio,
   drawArtisanalSkyLantern,
@@ -33,24 +34,6 @@ import {
   drawSingleVillageGate,
   drawVillageMieu
 } from './landmarks.js';
-
-function seededRand(seed) {
-  let s = seed % 2147483647;
-  if (s <= 0) s += 2147483646;
-  return () => {
-    s = (s * 48271) % 2147483647;
-    return (s - 1) / 2147483646;
-  };
-}
-
-function lerp(a, b, t) {
-  return a + (b - a) * t;
-}
-
-function smoothstep(t) {
-  const c = Math.max(0, Math.min(1, t));
-  return c * c * (3 - 2 * c);
-}
 
 function lerpColor(hexA, hexB, t) {
   const c = Math.max(0, Math.min(1, t));
@@ -104,10 +87,9 @@ const THEMES = {
 export class FolkScene {
   constructor(canvas, { onFireworkBurst, onDarkTreeReady, onAwakeningReady, onAnchorChange } = {}) {
     this.canvas = canvas;
-    this.ctx = canvas.getContext('2d');
+    this.ctx = canvas ? canvas.getContext('2d') : null;
     this.tree = new KapokTree();
-    this.fireworks = new FireworksEngine();
-    this.fireworks.onBurst = onFireworkBurst || null;
+    this.fireworks = new FireworksEngine({ onBurst: onFireworkBurst || null });
     this.onDarkTreeReady = onDarkTreeReady || null;
     this.onAwakeningReady = onAwakeningReady || null;
     this.onAnchorChange = onAnchorChange || null;
@@ -132,19 +114,24 @@ export class FolkScene {
     this.darkGrowActive = false;
     this.awakeningActive = false;
     this.awakeningFired = false;
+    this.awakeningHold = 0;
     this.letterReady = false;
     this.letterPulse = 0;
 
     this.time = 0;
     this.lastTs = 0;
     this.rafId = null;
+    this.started = false;
+    this.paused = false;
+    this.destroyed = false;
 
     // Restored lively layered mouse/pointer rolling parallax!
     this.parallaxX = 0;
     this.targetParallaxX = 0;
     this.parallaxY = 0;
     this.targetParallaxY = 0;
-    this.reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
+    this.reducedMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)') || null;
+    this.reducedMotion = Boolean(this.reducedMotionQuery?.matches);
 
     this.paperPattern = null;
     this.nightBackHills = null;
@@ -168,26 +155,59 @@ export class FolkScene {
 
     this.resizeTimer = null;
     this.handleResize = () => {
+      if (this.destroyed) return;
       if (this.resizeTimer) clearTimeout(this.resizeTimer);
-      this.resizeTimer = setTimeout(() => this.resize(), 120);
+      this.resizeTimer = setTimeout(() => {
+        this.resizeTimer = null;
+        if (!this.destroyed) this.resize();
+      }, 120);
     };
-    window.addEventListener('resize', this.handleResize);
-    window.addEventListener('pointermove', (e) => {
+    this.handlePointerMove = (e) => {
+      if (this.destroyed) return;
       if (this.width > 0 && this.height > 0) {
-        this.targetParallaxX = ((e.clientX / this.width) - 0.5) * 32;
-        this.targetParallaxY = ((e.clientY / this.height) - 0.5) * 10;
+        const factor = this.reducedMotion ? 0.22 : 1;
+        this.targetParallaxX = ((e.clientX / this.width) - 0.5) * 32 * factor;
+        this.targetParallaxY = ((e.clientY / this.height) - 0.5) * 10 * factor;
       }
-    });
+    };
+    this.handleVisibilityChange = () => {
+      if (this.destroyed) return;
+      if (document.hidden) {
+        this.stopLoop();
+      } else {
+        this.scheduleLoop();
+      }
+    };
+    this.handleReducedMotionChange = (e) => {
+      this.reducedMotion = Boolean(e.matches);
+      if (this.reducedMotion) {
+        this.targetParallaxX *= 0.22;
+        this.targetParallaxY *= 0.22;
+      }
+    };
+
+    window.addEventListener('resize', this.handleResize);
+    window.addEventListener('pointermove', this.handlePointerMove, { passive: true });
+    document.addEventListener('visibilitychange', this.handleVisibilityChange);
+    if (this.reducedMotionQuery) {
+      if (typeof this.reducedMotionQuery.addEventListener === 'function') {
+        this.reducedMotionQuery.addEventListener('change', this.handleReducedMotionChange);
+      } else if (typeof this.reducedMotionQuery.addListener === 'function') {
+        this.reducedMotionQuery.addListener(this.handleReducedMotionChange);
+      }
+    }
 
     this.createPaperGrainPattern();
     this.resize();
   }
 
   createPaperGrainPattern() {
+    if (!this.ctx) return;
     const tile = document.createElement('canvas');
     tile.width = 180;
     tile.height = 180;
     const tctx = tile.getContext('2d');
+    if (!tctx) return;
     const rand = seededRand(8817);
 
     for (let i = 0; i < 720; i += 1) {
@@ -217,17 +237,22 @@ export class FolkScene {
     }
 
     this.paperPattern = this.ctx.createPattern(tile, 'repeat');
+    tile.width = 0;
+    tile.height = 0;
   }
 
   resize() {
+    if (this.destroyed) return;
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.width = window.innerWidth;
     this.height = window.innerHeight;
-    this.canvas.width = Math.round(this.width * this.dpr);
-    this.canvas.height = Math.round(this.height * this.dpr);
-    this.canvas.style.width = `${this.width}px`;
-    this.canvas.style.height = `${this.height}px`;
-    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    if (this.canvas && this.ctx) {
+      this.canvas.width = Math.round(this.width * this.dpr);
+      this.canvas.height = Math.round(this.height * this.dpr);
+      this.canvas.style.width = `${this.width}px`;
+      this.canvas.style.height = `${this.height}px`;
+      this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    }
 
     this.horizonY = Math.round(this.height * (this.width < 640 ? 0.75 : 0.76));
 
@@ -236,6 +261,22 @@ export class FolkScene {
     this.tree.build(this.width, this.height, this.horizonY);
     this.fireworks.resize(this.width, this.height, this.horizonY);
     this.notifyLetterAnchor();
+
+    // Repaint 1 crisp frame if paused (resizing clears the canvas bitmap)
+    if (this.paused && this.ctx && !document.hidden) {
+      this.render();
+    }
+  }
+
+  releaseMountainBuffers() {
+    for (const key of ['nightBackHills', 'nightFrontHills', 'springBackHills', 'springFrontHills']) {
+      const c = this[key];
+      if (c) {
+        c.width = 0;
+        c.height = 0;
+        this[key] = null;
+      }
+    }
   }
 
   notifyLetterAnchor() {
@@ -253,80 +294,92 @@ export class FolkScene {
   }
 
   bakeRollingMountainBuffers() {
+    // Reclaim previous offscreen canvas VRAM immediately (critical on iOS WebKit)
+    this.releaseMountainBuffers();
+    if (!this.ctx) return;
+
     const padX = 72;
     const bufW = this.width + padX * 2;
     const hy = this.horizonY;
 
+    // Bake soft distant misty hills at dpr = 1 (cuts offscreen VRAM by 75% with identical look)
     const makeCanvas = () => {
       const c = document.createElement('canvas');
-      c.width = Math.round(bufW * this.dpr);
-      c.height = Math.round((hy + 22) * this.dpr);
+      c.width = Math.max(1, Math.round(bufW));
+      c.height = Math.max(1, Math.round(hy + 22));
       const ctx = c.getContext('2d');
-      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       return { canvas: c, ctx };
     };
 
     // Bleak pale-dark winter twilight hills (before clicking letter)
     const nb = makeCanvas();
-    this.paintRollingMountainRange(nb.ctx, bufW, hy, {
-      seed: 20271,
-      ridgeTopColor: '#253140',
-      ridgeMidColor: '#1b2634',
-      ridgeBaseColor: 'rgba(18, 26, 38, 0.16)',
-      brushColor: 'rgba(10, 16, 26, 0.2)',
-      minH: hy * 0.28,
-      maxH: hy * 0.54,
-      peaks: 6,
-      valleyCenterDip: true,
-      springBlossoms: false
-    });
-    this.nightBackHills = nb.canvas;
+    if (nb.ctx) {
+      this.paintRollingMountainRange(nb.ctx, bufW, hy, {
+        seed: 20271,
+        ridgeTopColor: '#253140',
+        ridgeMidColor: '#1b2634',
+        ridgeBaseColor: 'rgba(18, 26, 38, 0.16)',
+        brushColor: 'rgba(10, 16, 26, 0.2)',
+        minH: hy * 0.28,
+        maxH: hy * 0.54,
+        peaks: 6,
+        valleyCenterDip: true,
+        springBlossoms: false
+      });
+      this.nightBackHills = nb.canvas;
+    }
 
     // Vibrant living Spring green distant ridges with soft colorful haze! (Req #8)
     const sb = makeCanvas();
-    this.paintRollingMountainRange(sb.ctx, bufW, hy, {
-      seed: 20271,
-      ridgeTopColor: '#6ea190',
-      ridgeMidColor: '#95bfa9',
-      ridgeBaseColor: 'rgba(234, 226, 206, 0.14)',
-      brushColor: 'rgba(42, 92, 74, 0.16)',
-      minH: hy * 0.28,
-      maxH: hy * 0.54,
-      peaks: 6,
-      valleyCenterDip: true,
-      springBlossoms: false
-    });
-    this.springBackHills = sb.canvas;
+    if (sb.ctx) {
+      this.paintRollingMountainRange(sb.ctx, bufW, hy, {
+        seed: 20271,
+        ridgeTopColor: '#6ea190',
+        ridgeMidColor: '#95bfa9',
+        ridgeBaseColor: 'rgba(234, 226, 206, 0.14)',
+        brushColor: 'rgba(42, 92, 74, 0.16)',
+        minH: hy * 0.28,
+        maxH: hy * 0.54,
+        peaks: 6,
+        valleyCenterDip: true,
+        springBlossoms: false
+      });
+      this.springBackHills = sb.canvas;
+    }
 
     const nf = makeCanvas();
-    this.paintRollingMountainRange(nf.ctx, bufW, hy, {
-      seed: 9047,
-      ridgeTopColor: '#192433',
-      ridgeMidColor: '#121b27',
-      ridgeBaseColor: 'rgba(14, 22, 32, 0.45)',
-      brushColor: 'rgba(8, 12, 20, 0.24)',
-      minH: hy * 0.13,
-      maxH: hy * 0.29,
-      peaks: 5,
-      valleyCenterDip: true,
-      springBlossoms: false
-    });
-    this.nightFrontHills = nf.canvas;
+    if (nf.ctx) {
+      this.paintRollingMountainRange(nf.ctx, bufW, hy, {
+        seed: 9047,
+        ridgeTopColor: '#192433',
+        ridgeMidColor: '#121b27',
+        ridgeBaseColor: 'rgba(14, 22, 32, 0.45)',
+        brushColor: 'rgba(8, 12, 20, 0.24)',
+        minH: hy * 0.13,
+        maxH: hy * 0.29,
+        peaks: 5,
+        valleyCenterDip: true,
+        springBlossoms: false
+      });
+      this.nightFrontHills = nf.canvas;
+    }
 
     const sf = makeCanvas();
-    this.paintRollingMountainRange(sf.ctx, bufW, hy, {
-      seed: 9047,
-      ridgeTopColor: '#3d825b',
-      ridgeMidColor: '#63a678',
-      ridgeBaseColor: 'rgba(182, 208, 178, 0.26)',
-      brushColor: 'rgba(30, 78, 52, 0.18)',
-      minH: hy * 0.13,
-      maxH: hy * 0.29,
-      peaks: 5,
-      valleyCenterDip: true,
-      springBlossoms: true
-    });
-    this.springFrontHills = sf.canvas;
+    if (sf.ctx) {
+      this.paintRollingMountainRange(sf.ctx, bufW, hy, {
+        seed: 9047,
+        ridgeTopColor: '#3d825b',
+        ridgeMidColor: '#63a678',
+        ridgeBaseColor: 'rgba(182, 208, 178, 0.26)',
+        brushColor: 'rgba(30, 78, 52, 0.18)',
+        minH: hy * 0.13,
+        maxH: hy * 0.29,
+        peaks: 5,
+        valleyCenterDip: true,
+        springBlossoms: true
+      });
+      this.springFrontHills = sf.canvas;
+    }
   }
 
   paintRollingMountainRange(ctx, width, hy, cfg) {
@@ -655,6 +708,10 @@ export class FolkScene {
       this.wildlifeAlpha = 0.25;
       this.fireworks.setActive(true);
     }
+
+    if (this.paused && this.ctx && !document.hidden && !this.destroyed) {
+      this.render();
+    }
   }
 
   setLetterVisible(visible) {
@@ -664,21 +721,7 @@ export class FolkScene {
 
   spawnLetterOpenBurst() {
     const anchor = this.getLetterAnchor();
-    for (let i = 0; i < 14; i += 1) {
-      const ang = -Math.PI * (0.08 + Math.random() * 0.84);
-      const speed = 46 + Math.random() * 68;
-      this.tree.petals.push({
-        x: anchor.x + (Math.random() - 0.5) * 18,
-        y: anchor.y - 10,
-        vx: Math.cos(ang) * speed,
-        vy: Math.sin(ang) * speed * 0.6 + 12,
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 4.5,
-        size: 5 * this.tree.scale,
-        swayPhase: Math.random() * Math.PI * 2,
-        alpha: 0.98
-      });
-    }
+    this.tree.spawnBurst(anchor.x, anchor.y - 10, this.reducedMotion ? 6 : 14);
   }
 
   spawnSkyLantern(x, y) {
@@ -721,17 +764,86 @@ export class FolkScene {
     };
   }
 
-  start() {
-    if (this.rafId !== null) return;
+  shouldRunLoop() {
+    return this.started && !this.destroyed && !this.paused && !document.hidden && Boolean(this.ctx);
+  }
+
+  stopLoop() {
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+  }
+
+  scheduleLoop() {
+    if (!this.shouldRunLoop() || this.rafId !== null) return;
     this.lastTs = performance.now();
     const tick = (ts) => {
+      if (!this.shouldRunLoop()) {
+        this.rafId = null;
+        return;
+      }
       const dt = Math.min(0.05, Math.max(0.001, (ts - this.lastTs) / 1000));
       this.lastTs = ts;
       this.update(dt);
       this.render();
-      this.rafId = requestAnimationFrame(tick);
+      if (this.shouldRunLoop()) {
+        this.rafId = requestAnimationFrame(tick);
+      } else {
+        this.rafId = null;
+      }
     };
     this.rafId = requestAnimationFrame(tick);
+  }
+
+  setPaused(paused) {
+    const next = Boolean(paused);
+    if (this.paused === next) return;
+    this.paused = next;
+    if (this.paused) {
+      this.stopLoop();
+      // Draw 1 crisp static frame first when pausing (e.g., for a modal) so backdrop stays rich
+      if (this.ctx && !document.hidden && !this.destroyed) {
+        this.render();
+      }
+    } else {
+      this.scheduleLoop();
+    }
+  }
+
+  start() {
+    if (this.destroyed || !this.ctx) return;
+    this.started = true;
+    if (this.shouldRunLoop()) {
+      this.scheduleLoop();
+    } else if (!document.hidden) {
+      this.render();
+    }
+  }
+
+  destroy() {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.started = false;
+    this.stopLoop();
+    if (this.resizeTimer) {
+      clearTimeout(this.resizeTimer);
+      this.resizeTimer = null;
+    }
+    window.removeEventListener('resize', this.handleResize);
+    window.removeEventListener('pointermove', this.handlePointerMove);
+    document.removeEventListener('visibilitychange', this.handleVisibilityChange);
+    if (this.reducedMotionQuery) {
+      if (typeof this.reducedMotionQuery.removeEventListener === 'function') {
+        this.reducedMotionQuery.removeEventListener('change', this.handleReducedMotionChange);
+      } else if (typeof this.reducedMotionQuery.removeListener === 'function') {
+        this.reducedMotionQuery.removeListener(this.handleReducedMotionChange);
+      }
+    }
+    this.releaseMountainBuffers();
+    this.tree.destroy();
+    this.fireworks.destroy();
+    this.paperPattern = null;
   }
 
   update(dt) {
@@ -763,7 +875,7 @@ export class FolkScene {
       this.wildlifeAlpha = Math.min(1, this.wildlifeAlpha + dt * 0.52);
 
       if (this.themeBlend >= 0.98 && this.bloomProgress >= 0.96 && !this.awakeningFired) {
-        this.awakeningHold = (this.awakeningHold || 0) + dt;
+        this.awakeningHold += dt;
         if (this.awakeningHold >= 0.72) {
           this.awakeningFired = true;
           this.awakeningActive = false;
@@ -800,7 +912,11 @@ export class FolkScene {
     }
 
     if (this.bloomProgress > 0.35) {
-      for (const p of this.ambientPetals) {
+      const activeAmbientCount = this.reducedMotion
+        ? Math.min(4, this.ambientPetals.length)
+        : this.ambientPetals.length;
+      for (let i = 0; i < activeAmbientCount; i += 1) {
+        const p = this.ambientPetals[i];
         p.x += (p.vx + Math.sin(this.time * 1.2 + p.phase) * 9) * dt;
         p.y += p.vy * dt;
         p.rot += dt * 0.85;
@@ -831,13 +947,14 @@ export class FolkScene {
       if (this.ripples.length < 18) {
         this.ripples.push({ x: rx, y: ry, radius: 3, alpha: 0.68 });
       }
-    });
+    }, { reducedMotion: this.reducedMotion });
 
     this.fireworks.update(dt);
   }
 
   render() {
     const ctx = this.ctx;
+    if (!ctx) return;
     const w = this.width;
     const h = this.height;
     const hy = this.horizonY;
@@ -1345,7 +1462,11 @@ export class FolkScene {
   drawAmbientPetals(ctx, alpha) {
     ctx.save();
     ctx.globalAlpha = alpha;
-    for (const p of this.ambientPetals) {
+    const activeAmbientCount = this.reducedMotion
+      ? Math.min(4, this.ambientPetals.length)
+      : this.ambientPetals.length;
+    for (let i = 0; i < activeAmbientCount; i += 1) {
+      const p = this.ambientPetals[i];
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);

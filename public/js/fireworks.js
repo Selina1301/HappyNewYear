@@ -10,8 +10,31 @@ const PALETTES = [
   ['#88d4b4', '#f4c55b', '#fff0c4']  // Jade & Gold Festive
 ];
 
+const ROCKET_TRAIL_CAP = 9;
+const PARTICLE_TRAIL_CAP = 5;
+
+function createParticle(x, y, vx, vy, gravity, drag, life, maxLife, size, color, twinkle) {
+  return {
+    x,
+    y,
+    vx,
+    vy,
+    gravity,
+    drag,
+    life,
+    maxLife,
+    size,
+    color,
+    twinkle,
+    trailX: new Float32Array(PARTICLE_TRAIL_CAP),
+    trailY: new Float32Array(PARTICLE_TRAIL_CAP),
+    trailHead: 0,
+    trailLen: 0
+  };
+}
+
 export class FireworksEngine {
-  constructor() {
+  constructor({ onBurst = null } = {}) {
     this.rockets = [];
     this.particles = [];
     this.active = false;
@@ -20,6 +43,11 @@ export class FireworksEngine {
     this.width = 0;
     this.height = 0;
     this.horizonY = 0;
+    this.onBurst = typeof onBurst === 'function' ? onBurst : null;
+  }
+
+  destroy() {
+    this.setActive(false);
     this.onBurst = null;
   }
 
@@ -72,7 +100,10 @@ export class FireworksEngine {
       speed: 1.35 + Math.random() * 0.45,
       palette,
       style,
-      trail: []
+      trailX: new Float32Array(ROCKET_TRAIL_CAP),
+      trailY: new Float32Array(ROCKET_TRAIL_CAP),
+      trailHead: 0,
+      trailLen: 0
     });
   }
 
@@ -91,20 +122,19 @@ export class FireworksEngine {
       for (let i = 0; i < baseCount; i += 1) {
         const angle = (Math.PI * 2 * i) / baseCount + (Math.random() - 0.5) * 0.12;
         const speed = 65 + Math.random() * 115;
-        this.particles.push({
+        this.particles.push(createParticle(
           x,
           y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 18,
-          gravity: 118,
-          drag: 0.965,
-          life: 1.9 + Math.random() * 0.8,
-          maxLife: 2.5,
-          size: 2.4 + Math.random() * 1.8,
-          color: palette[i % palette.length],
-          twinkle: true,
-          trail: []
-        });
+          Math.cos(angle) * speed,
+          Math.sin(angle) * speed - 18,
+          118,
+          0.965,
+          1.9 + Math.random() * 0.8,
+          2.5,
+          2.4 + Math.random() * 1.8,
+          palette[i % palette.length],
+          true
+        ));
       }
     } else if (style === 'kapokStar') {
       // 5-petal festive blossom burst
@@ -113,40 +143,38 @@ export class FireworksEngine {
         const angle = (Math.PI * 2 * i) / count;
         const petalWave = 0.62 + 0.48 * Math.abs(Math.cos(angle * 2.5));
         const speed = (115 + Math.random() * 35) * petalWave;
-        this.particles.push({
+        this.particles.push(createParticle(
           x,
           y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          gravity: 66,
-          drag: 0.955,
-          life: 1.45 + Math.random() * 0.5,
-          maxLife: 1.95,
-          size: 2.8 + Math.random() * 1.8,
-          color: palette[i % palette.length],
-          twinkle: i % 3 === 0,
-          trail: []
-        });
+          Math.cos(angle) * speed,
+          Math.sin(angle) * speed,
+          66,
+          0.955,
+          1.45 + Math.random() * 0.5,
+          1.95,
+          2.8 + Math.random() * 1.8,
+          palette[i % palette.length],
+          i % 3 === 0
+        ));
       }
     } else {
       // Peony burst
       for (let i = 0; i < baseCount; i += 1) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 42 + Math.random() * 145;
-        this.particles.push({
+        this.particles.push(createParticle(
           x,
           y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          gravity: 78,
-          drag: 0.958,
-          life: 1.3 + Math.random() * 0.65,
-          maxLife: 1.95,
-          size: 2.3 + Math.random() * 2.1,
-          color: palette[i % palette.length],
-          twinkle: i % 4 === 0,
-          trail: []
-        });
+          Math.cos(angle) * speed,
+          Math.sin(angle) * speed,
+          78,
+          0.958,
+          1.3 + Math.random() * 0.65,
+          1.95,
+          2.3 + Math.random() * 2.1,
+          palette[i % palette.length],
+          i % 4 === 0
+        ));
       }
     }
   }
@@ -155,20 +183,19 @@ export class FireworksEngine {
     for (let i = 0; i < count; i += 1) {
       const angle = (Math.PI * 2 * i) / count;
       const speed = speedBase + (Math.random() - 0.5) * 18;
-      this.particles.push({
+      this.particles.push(createParticle(
         x,
         y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        gravity: 68,
-        drag: 0.96,
-        life: lifeBase + Math.random() * 0.35,
-        maxLife: lifeBase + 0.35,
-        size: 2.6 + Math.random() * 1.4,
+        Math.cos(angle) * speed,
+        Math.sin(angle) * speed,
+        68,
+        0.96,
+        lifeBase + Math.random() * 0.35,
+        lifeBase + 0.35,
+        2.6 + Math.random() * 1.4,
         color,
-        twinkle: true,
-        trail: []
-      });
+        true
+      ));
     }
   }
 
@@ -184,15 +211,17 @@ export class FireworksEngine {
       }
     }
 
-    // Update rockets
+    // Update rockets (fixed ring buffer trail — zero per-frame object allocations)
     for (let i = this.rockets.length - 1; i >= 0; i -= 1) {
       const r = this.rockets[i];
       r.progress += dt * r.speed;
       const ease = 1 - Math.pow(1 - Math.min(1, r.progress), 2.1);
       r.x = r.startX + (r.targetX - r.startX) * ease;
       r.y = r.startY + (r.targetY - r.startY) * ease;
-      r.trail.push({ x: r.x, y: r.y });
-      if (r.trail.length > 9) r.trail.shift();
+      r.trailX[r.trailHead] = r.x;
+      r.trailY[r.trailHead] = r.y;
+      r.trailHead = (r.trailHead + 1) % ROCKET_TRAIL_CAP;
+      if (r.trailLen < ROCKET_TRAIL_CAP) r.trailLen += 1;
 
       if (r.progress >= 1) {
         this.explode(r);
@@ -200,14 +229,18 @@ export class FireworksEngine {
       }
     }
 
-    // Update particles
+    // Update particles (hoist dragFactor once per particle + fixed ring buffer trail)
+    const dt60 = dt * 60;
     for (let i = this.particles.length - 1; i >= 0; i -= 1) {
       const p = this.particles[i];
-      p.trail.push({ x: p.x, y: p.y });
-      if (p.trail.length > 5) p.trail.shift();
+      p.trailX[p.trailHead] = p.x;
+      p.trailY[p.trailHead] = p.y;
+      p.trailHead = (p.trailHead + 1) % PARTICLE_TRAIL_CAP;
+      if (p.trailLen < PARTICLE_TRAIL_CAP) p.trailLen += 1;
 
-      p.vx *= Math.pow(p.drag, dt * 60);
-      p.vy *= Math.pow(p.drag, dt * 60);
+      const dragFactor = Math.pow(p.drag, dt60);
+      p.vx *= dragFactor;
+      p.vy *= dragFactor;
       p.vy += p.gravity * dt;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
@@ -227,13 +260,15 @@ export class FireworksEngine {
 
     // Rockets
     for (const r of this.rockets) {
-      if (r.trail.length > 1) {
+      if (r.trailLen > 1) {
+        const startIdx = r.trailLen < ROCKET_TRAIL_CAP ? 0 : r.trailHead;
         ctx.strokeStyle = 'rgba(255, 224, 155, 0.72)';
         ctx.lineWidth = 2.6;
         ctx.beginPath();
-        ctx.moveTo(r.trail[0].x, r.trail[0].y);
-        for (let j = 1; j < r.trail.length; j += 1) {
-          ctx.lineTo(r.trail[j].x, r.trail[j].y);
+        ctx.moveTo(r.trailX[startIdx], r.trailY[startIdx]);
+        for (let j = 1; j < r.trailLen; j += 1) {
+          const idx = (startIdx + j) % ROCKET_TRAIL_CAP;
+          ctx.lineTo(r.trailX[idx], r.trailY[idx]);
         }
         ctx.stroke();
       }
@@ -249,14 +284,16 @@ export class FireworksEngine {
       const flicker = p.twinkle ? (0.68 + 0.32 * Math.sin(time * 28 + p.x)) : 1;
       const finalAlpha = alpha * flicker;
 
-      if (p.trail.length > 1) {
+      if (p.trailLen > 1) {
+        const startIdx = p.trailLen < PARTICLE_TRAIL_CAP ? 0 : p.trailHead;
         ctx.strokeStyle = p.color;
         ctx.globalAlpha = finalAlpha * 0.48;
         ctx.lineWidth = Math.max(1.2, p.size * 0.75);
         ctx.beginPath();
-        ctx.moveTo(p.trail[0].x, p.trail[0].y);
-        for (let j = 1; j < p.trail.length; j += 1) {
-          ctx.lineTo(p.trail[j].x, p.trail[j].y);
+        ctx.moveTo(p.trailX[startIdx], p.trailY[startIdx]);
+        for (let j = 1; j < p.trailLen; j += 1) {
+          const idx = (startIdx + j) % PARTICLE_TRAIL_CAP;
+          ctx.lineTo(p.trailX[idx], p.trailY[idx]);
         }
         ctx.stroke();
       }

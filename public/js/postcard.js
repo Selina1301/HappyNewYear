@@ -28,6 +28,9 @@ export async function downloadSouvenirPostcard({ guestName, hostName, wish, fort
   canvas.width = 1080;
   canvas.height = 1350;
   const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('Trình duyệt không hỗ trợ Canvas 2D để tạo thiệp.');
+  }
 
   // Rice-paper background
   const bg = ctx.createLinearGradient(0, 0, 0, 1350);
@@ -97,11 +100,11 @@ export async function downloadSouvenirPostcard({ guestName, hostName, wish, fort
   ctx.textAlign = 'center';
   ctx.fillStyle = '#b93527';
   ctx.font = '700 30px "Be Vietnam Pro", sans-serif';
-  ctx.fillText('XUÂN ĐINH MÙI · 2027', 540, 146);
+  ctx.fillText('XUÂN ĐINH MÙI · 2027', 540, 146, 780);
 
   ctx.fillStyle = '#221914';
   ctx.font = '700 72px "Charm", "Philosopher", Georgia, serif';
-  ctx.fillText('Chúc Mừng Năm Mới', 540, 226);
+  ctx.fillText('Chúc Mừng Năm Mới', 540, 226, 860);
 
   const recipientLabel = guestName ? `Gửi tặng: ${guestName}` : 'Thiệp Kỷ Niệm Đầu Xuân';
   ctx.fillStyle = '#574234';
@@ -131,7 +134,7 @@ export async function downloadSouvenirPostcard({ guestName, hostName, wish, fort
 
   ctx.fillStyle = '#241e1a';
   ctx.font = '500 25px "Be Vietnam Pro", sans-serif';
-  const allWishLines = wrapText(wish?.text || 'Chúc năm mới 2027 vạn sự bình an, tài lộc vẹn toàn!', 780);
+  const allWishLines = wrapText(ctx, wish?.text || 'Chúc năm mới 2027 vạn sự bình an, tài lộc vẹn toàn!', 780);
   const wishLines = allWishLines.slice(0, 5);
   if (allWishLines.length > 5) {
     wishLines[4] = `${wishLines[4].replace(/[.…,;\s]+$/, '')}…`;
@@ -150,9 +153,12 @@ export async function downloadSouvenirPostcard({ guestName, hostName, wish, fort
   ctx.fillStyle = '#b93527';
   ctx.font = '700 24px "Be Vietnam Pro", sans-serif';
   ctx.fillText(
-    fortune ? `QUẺ ĐẦU XUÂN SỐ ${String(fortune.number).padStart(2, '0')} · ${fortune.rank.toUpperCase()}` : 'QUẺ ĐẦU XUÂN 2027',
+    fortune
+      ? `QUẺ ĐẦU XUÂN SỐ ${String(fortune.number).padStart(2, '0')} · ${String(fortune.rank || '').toUpperCase()}`
+      : 'QUẺ ĐẦU XUÂN 2027',
     540,
-    718
+    718,
+    820
   );
 
   ctx.fillStyle = '#221914';
@@ -162,9 +168,13 @@ export async function downloadSouvenirPostcard({ guestName, hostName, wish, fort
   if (fortune?.advice) {
     ctx.fillStyle = '#4a3d33';
     ctx.font = '500 22px "Be Vietnam Pro", sans-serif';
-    const advLines = wrapText(`Lời khuyên: ${fortune.advice}`, 780).slice(0, 2);
+    const allAdvLines = wrapText(ctx, `Lời khuyên: ${fortune.advice}`, 780);
+    const advLines = allAdvLines.slice(0, 2);
+    if (allAdvLines.length > 2) {
+      advLines[1] = `${advLines[1].replace(/[.…,;\s]+$/, '')}…`;
+    }
     advLines.forEach((ln, idx) => {
-      ctx.fillText(ln, 540, 824 + idx * 32);
+      ctx.fillText(ln, 540, 824 + idx * 32, 800);
     });
   }
 
@@ -183,26 +193,56 @@ export async function downloadSouvenirPostcard({ guestName, hostName, wish, fort
 
   ctx.fillStyle = '#f8dea0';
   ctx.font = '700 24px "Be Vietnam Pro", sans-serif';
-  ctx.fillText('PHIẾU NHẬN LÌ XÌ MỪNG TUỔI 2027', 540, 998);
+  ctx.fillText('PHIẾU NHẬN LÌ XÌ MỪNG TUỔI 2027', 540, 998, 790);
 
   ctx.fillStyle = '#fff5d8';
   ctx.font = '700 70px "Philosopher", Georgia, serif';
-  ctx.fillText(lixi ? lixi.label : 'Lộc Đầu Xuân', 540, 1076);
+  ctx.fillText(lixi ? lixi.label : 'Lộc Đầu Xuân', 540, 1076, 790);
 
   ctx.fillStyle = '#f7d586';
   ctx.font = '700 26px monospace';
-  ctx.fillText(lixi ? `MÃ ĐỐI CHIẾU: ${lixi.ticketCode}` : 'ĐINH MÙI 2027', 540, 1130);
+  ctx.fillText(lixi ? `MÃ ĐỐI CHIẾU: ${lixi.ticketCode}` : 'ĐINH MÙI 2027', 540, 1130, 790);
 
   // Footer + Carved Red Seal
+  const safeHostName = String(hostName || '').trim() || 'Chủ nhà';
   ctx.fillStyle = '#4c3e32';
   ctx.font = '600 22px "Be Vietnam Pro", sans-serif';
-  ctx.fillText(`Từ ${hostName || 'Selina'} · Gửi trao bình an năm Đinh Mùi 2027`, 540, 1236, 860);
+  ctx.fillText(`Từ ${safeHostName} · Gửi trao bình an năm Đinh Mùi 2027`, 540, 1236, 760);
 
+  const rawSlug = String(lixi?.ticketCode || '2027').trim();
+  const codeSlug = rawSlug.replace(/[^a-zA-Z0-9_-]/g, '') || '2027';
+  const filename = `Thiep-Tet-2027-${codeSlug}.png`;
+
+  const blob = await new Promise((resolve) => {
+    if (typeof canvas.toBlob === 'function') {
+      canvas.toBlob((result) => resolve(result), 'image/png');
+    } else {
+      resolve(null);
+    }
+  });
+
+  let blobUrl = null;
   const link = document.createElement('a');
-  const codeSlug = lixi?.ticketCode || '2027';
-  link.download = `Thiep-Tet-2027-${codeSlug}.png`;
-  link.href = canvas.toDataURL('image/png');
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+  link.download = filename;
+
+  if (blob) {
+    blobUrl = URL.createObjectURL(blob);
+    link.href = blobUrl;
+  } else {
+    link.href = canvas.toDataURL('image/png');
+  }
+
+  try {
+    document.body.appendChild(link);
+    link.click();
+  } finally {
+    if (link.parentNode) {
+      link.parentNode.removeChild(link);
+    }
+    canvas.width = 0;
+    canvas.height = 0;
+    if (blobUrl) {
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+    }
+  }
 }

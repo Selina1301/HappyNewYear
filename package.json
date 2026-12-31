@@ -4,16 +4,17 @@
   "description": "Website Chúc Tết Đinh Mùi 2027 phong cách tranh nét to dân gian Việt Nam - Hoa Gạo, Gieo Quẻ, Lì Xì & Pháo Hoa",
   "type": "module",
   "private": true,
+  "license": "UNLICENSED",
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20.0.0"
   },
   "dependencies": {
-    "express": "^4.21.2",
-    "qrcode": "^1.5.4"
+    "express": "4.22.3",
+    "qrcode": "1.5.4"
   }
 }

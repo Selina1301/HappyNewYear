@@ -21,12 +21,135 @@
  *      Đông Hồ Bé Dê 2027, Chàng Trai Áo Tấc & Cô Gái Áo Dài
  */
 
-function easeOutBack(t) {
-  const c = Math.max(0, Math.min(1, t));
-  const c1 = 1.5;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+import { easeOutBack } from './utils/math.js';
+
+const MINI_BLOSSOM_SPRITE_SIZE = 32;
+const MINI_BLOSSOM_SPRITE_RADIUS = 11;
+let miniBlossomSpriteCache = null;
+
+function getMiniBlossomSprites() {
+  if (miniBlossomSpriteCache) return miniBlossomSpriteCache;
+  if (typeof document === 'undefined') return null;
+
+  const bake = (isMai, isNight) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = MINI_BLOSSOM_SPRITE_SIZE;
+    canvas.height = MINI_BLOSSOM_SPRITE_SIZE;
+    const sctx = canvas.getContext('2d');
+    if (!sctx) return null;
+
+    const r = MINI_BLOSSOM_SPRITE_RADIUS;
+    sctx.translate(MINI_BLOSSOM_SPRITE_SIZE * 0.5, MINI_BLOSSOM_SPRITE_SIZE * 0.5);
+    sctx.lineCap = 'round';
+    sctx.lineJoin = 'round';
+    sctx.fillStyle = isMai
+      ? (isNight ? '#e6b235' : '#f7c93e')
+      : (isNight ? '#d47088' : '#f495a8');
+    sctx.strokeStyle = '#261a16';
+    sctx.lineWidth = r * 0.175;
+
+    for (let i = 0; i < 5; i += 1) {
+      sctx.save();
+      sctx.rotate((i * Math.PI * 2) / 5);
+      sctx.beginPath();
+      sctx.ellipse(r * 0.56, 0, r * 0.52, r * 0.36, 0, 0, Math.PI * 2);
+      sctx.fill();
+      sctx.stroke();
+      sctx.restore();
+    }
+
+    sctx.fillStyle = isMai ? '#c86a12' : '#c93855';
+    sctx.beginPath();
+    sctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+    sctx.fill();
+
+    return canvas;
+  };
+
+  miniBlossomSpriteCache = {
+    daoDay: bake(false, false),
+    daoNight: bake(false, true),
+    maiDay: bake(true, false),
+    maiNight: bake(true, true)
+  };
+  return miniBlossomSpriteCache;
 }
+
+let gatePlaqueSpriteCache = null;
+let gatePlaqueFontHooked = false;
+
+function getGatePlaqueSprite(isDim) {
+  if (typeof document === 'undefined') return null;
+  if (!gatePlaqueFontHooked && document.fonts && document.fonts.ready) {
+    gatePlaqueFontHooked = true;
+    document.fonts.ready.then(() => {
+      gatePlaqueSpriteCache = null;
+    }).catch(() => {});
+  }
+  if (!gatePlaqueSpriteCache) gatePlaqueSpriteCache = {};
+
+  const key = isDim ? 'dim' : 'lit';
+  if (gatePlaqueSpriteCache[key]) return gatePlaqueSpriteCache[key];
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 92;
+  canvas.height = 34;
+  const pctx = canvas.getContext('2d');
+  if (!pctx) return null;
+
+  pctx.scale(2, 2);
+  pctx.fillStyle = isDim ? '#6d7887' : '#8c2218';
+  pctx.font = '700 8px "Philosopher", serif';
+  pctx.textAlign = 'center';
+  pctx.textBaseline = 'middle';
+  pctx.fillText('XUÂN 2027', 23, 9, 39);
+
+  gatePlaqueSpriteCache[key] = canvas;
+  return canvas;
+}
+
+// 3 compact gate-sized gnarled trees positioned so their canopies interlace gracefully
+const RIGHT_GROVE_TREES = [
+  {
+    // Tree 1: Hoa Đào (Left)
+    ox: -68,
+    type: 'dao',
+    trunk: [[0, 2], [-4, -34], [-10, -68], [-2, -96]],
+    limbs: [
+      [[-7, -54], [-32, -66], [-52, -82]],
+      [[-8, -64], [18, -78], [44, -92]],  // Intertwines rightward into Tree 2 (Mai)!
+      [[-4, -84], [-28, -104], [-42, -118]],
+      [[-2, -94], [12, -114], [26, -124]]
+    ]
+  },
+  {
+    // Tree 2: Hoa Mai Vàng (Center — slightly taller, intertwining with both Đào trees!)
+    ox: 0,
+    type: 'mai',
+    trunk: [[0, 2], [5, -40], [-3, -76], [4, -108]],
+    limbs: [
+      [[1, -58], [-28, -72], [-50, -86]],  // Intertwines leftward into Tree 1 (Đào)!
+      [[2, -66], [30, -80], [54, -94]],    // Intertwines rightward into Tree 3 (Đào)!
+      [[-1, -86], [-24, -110], [-38, -126]],
+      [[3, -98], [22, -118], [38, -132]],
+      [[4, -108], [-4, -128], [4, -138]]
+    ]
+  },
+  {
+    // Tree 3: Hoa Đào (Right)
+    ox: 70,
+    type: 'dao',
+    trunk: [[0, 2], [6, -34], [2, -64], [-4, -92]],
+    limbs: [
+      [[3, -52], [-22, -68], [-46, -82]],  // Intertwines leftward into Tree 2 (Mai)!
+      [[4, -60], [28, -74], [46, -88]],
+      [[0, -78], [-18, -100], [-32, -114]],
+      [[-4, -90], [16, -108], [30, -118]]
+    ]
+  }
+];
+
+const RIGHT_GROVE_SAMPLES = [0.35, 0.55, 0.74, 0.9, 1.0];
 
 /**
  * 1. Authentic Vietnamese Village Miếu / Chùa Quê (Left Courtyard)
@@ -389,6 +512,7 @@ export function drawSingleVillageGate(ctx, x, hy, s, time, { nightFactor = 0, sp
   // Framed Calligraphy Plaque (`XUÂN 2027`)
   const pW = 46;
   const pH = 17;
+  const isPlaqueDim = nightFactor > 0.5 && festivalGlow < 0.35;
   ctx.fillStyle = nightFactor > 0.5 ? (festivalGlow > 0.35 ? '#f6e4ba' : '#2e3847') : '#f5e8cc';
   ctx.lineWidth = 2;
   ctx.fillRect(-pW * 0.5, beamY + 3, pW, pH);
@@ -396,11 +520,19 @@ export function drawSingleVillageGate(ctx, x, hy, s, time, { nightFactor = 0, sp
   ctx.strokeStyle = festivalGlow > 0.35 ? '#b82b1e' : (nightFactor > 0.5 ? '#5b6574' : '#a8291d');
   ctx.lineWidth = 1;
   ctx.strokeRect(-pW * 0.5 + 2.5, beamY + 5.5, pW - 5, pH - 5);
-  ctx.fillStyle = nightFactor > 0.5 && festivalGlow < 0.35 ? '#6d7887' : '#8c2218';
-  ctx.font = '700 8px "Philosopher", serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('XUÂN 2027', 0, beamY + 12);
+
+  if (scale >= 0.72) {
+    const plaqueSprite = getGatePlaqueSprite(isPlaqueDim);
+    if (plaqueSprite) {
+      ctx.drawImage(plaqueSprite, -pW * 0.5, beamY + 3, pW, pH);
+    } else {
+      ctx.fillStyle = isPlaqueDim ? '#6d7887' : '#8c2218';
+      ctx.fillRect(-13, beamY + 10.5, 26, 2.2);
+    }
+  } else {
+    ctx.fillStyle = isPlaqueDim ? '#6d7887' : '#8c2218';
+    ctx.fillRect(-13, beamY + 10.5, 26, 2.2);
+  }
 
   // Sweeping Concave Curved Tile Roof
   const roofY = -archH - 2;
@@ -486,49 +618,8 @@ export function drawRightPeachApricotGrove(ctx, centerX, hy, s, time, springBloo
   const ink = nightFactor > 0.5 ? '#121620' : '#261c16';
   const barkMid = nightFactor > 0.5 ? (festivalGlow > 0.35 ? '#422d24' : '#1e2532') : '#523b2c';
 
-  // 3 compact gate-sized gnarled trees positioned so their canopies interlace gracefully!
-  const trees = [
-    {
-      // Tree 1: Hoa Đào (Left)
-      ox: -68,
-      type: 'dao',
-      trunk: [[0, 2], [-4, -34], [-10, -68], [-2, -96]],
-      limbs: [
-        [[-7, -54], [-32, -66], [-52, -82]],
-        [[-8, -64], [18, -78], [44, -92]],  // Intertwines rightward into Tree 2 (Mai)!
-        [[-4, -84], [-28, -104], [-42, -118]],
-        [[-2, -94], [12, -114], [26, -124]]
-      ]
-    },
-    {
-      // Tree 2: Hoa Mai Vàng (Center — slightly taller, intertwining with both Đào trees!)
-      ox: 0,
-      type: 'mai',
-      trunk: [[0, 2], [5, -40], [-3, -76], [4, -108]],
-      limbs: [
-        [[1, -58], [-28, -72], [-50, -86]],  // Intertwines leftward into Tree 1 (Đào)!
-        [[2, -66], [30, -80], [54, -94]],    // Intertwines rightward into Tree 3 (Đào)!
-        [[-1, -86], [-24, -110], [-38, -126]],
-        [[3, -98], [22, -118], [38, -132]],
-        [[4, -108], [-4, -128], [4, -138]]
-      ]
-    },
-    {
-      // Tree 3: Hoa Đào (Right)
-      ox: 70,
-      type: 'dao',
-      trunk: [[0, 2], [6, -34], [2, -64], [-4, -92]],
-      limbs: [
-        [[3, -52], [-22, -68], [-46, -82]],  // Intertwines leftward into Tree 2 (Mai)!
-        [[4, -60], [28, -74], [46, -88]],
-        [[0, -78], [-18, -100], [-32, -114]],
-        [[-4, -90], [16, -108], [30, -118]]
-      ]
-    }
-  ];
-
   // Pass 1: Draw all gnarled trunks & gaunt bare winter twigs
-  for (const tr of trees) {
+  for (const tr of RIGHT_GROVE_TREES) {
     const sway = Math.sin(time * 1.2 + tr.ox * 0.05) * 2.2;
     ctx.save();
     ctx.translate(tr.ox, 0);
@@ -576,21 +667,33 @@ export function drawRightPeachApricotGrove(ctx, centerX, hy, s, time, springBloo
 
   // Pass 2: Intertwined Hoa Đào (pink) & Hoa Mai (golden yellow) blooming when Spring awakens!
   if (springBloom > 0.02) {
-    for (let ti = 0; ti < trees.length; ti += 1) {
-      const tr = trees[ti];
+    const sprites = getMiniBlossomSprites();
+    const isNight = nightFactor > 0.5;
+    const showNightHalo = isNight && festivalGlow > 0.2;
+    const maiHaloStyle = showNightHalo ? `rgba(255, 214, 96, ${0.22 * festivalGlow})` : null;
+    const daoHaloStyle = showNightHalo ? `rgba(246, 148, 168, ${0.2 * festivalGlow})` : null;
+    const leafFill = isNight ? '#2f5e42' : '#5ea35c';
+
+    for (let ti = 0; ti < RIGHT_GROVE_TREES.length; ti += 1) {
+      const tr = RIGHT_GROVE_TREES[ti];
       const sway = Math.sin(time * 1.2 + tr.ox * 0.05) * 2.2;
       const isMai = tr.type === 'mai';
+      const blossomSprite = sprites
+        ? (isMai ? (isNight ? sprites.maiNight : sprites.maiDay) : (isNight ? sprites.daoNight : sprites.daoDay))
+        : null;
+      const haloStyle = isMai ? maiHaloStyle : daoHaloStyle;
+
       ctx.save();
       ctx.translate(tr.ox, 0);
 
-      tr.limbs.forEach((limb, li) => {
-        const [p0, p1, p2] = limb;
+      for (let li = 0; li < tr.limbs.length; li += 1) {
+        const [p0, p1, p2] = tr.limbs[li];
         // 5 blossom clusters along each branch + tender spring green leaf shoots (đâm chồi nảy lộc!)
-        const samples = [0.35, 0.55, 0.74, 0.9, 1.0];
-        samples.forEach((t, si) => {
+        for (let si = 0; si < RIGHT_GROVE_SAMPLES.length; si += 1) {
+          const t = RIGHT_GROVE_SAMPLES[si];
           const delay = ((ti * 7 + li * 3 + si * 2) % 10) * 0.055;
           const local = (springBloom - delay) / 0.45;
-          if (local <= 0) return;
+          if (local <= 0) continue;
           const pop = easeOutBack(Math.min(1, local));
 
           const bx = (1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * (p1[0] + sway * 0.5) + t * t * (p2[0] + sway);
@@ -603,7 +706,7 @@ export function drawRightPeachApricotGrove(ctx, centerX, hy, s, time, springBloo
             ctx.save();
             ctx.translate(bx + jx + 5, by + jy + 3);
             ctx.rotate(si * 0.9);
-            ctx.fillStyle = nightFactor > 0.5 ? '#2f5e42' : '#5ea35c';
+            ctx.fillStyle = leafFill;
             ctx.strokeStyle = ink;
             ctx.lineWidth = 0.9;
             ctx.beginPath();
@@ -621,10 +724,11 @@ export function drawRightPeachApricotGrove(ctx, centerX, hy, s, time, springBloo
             isMai,
             si * 0.8 + li,
             nightFactor,
-            festivalGlow
+            blossomSprite,
+            haloStyle
           );
-        });
-      });
+        }
+      }
 
       ctx.restore();
     }
@@ -633,19 +737,25 @@ export function drawRightPeachApricotGrove(ctx, centerX, hy, s, time, springBloo
   ctx.restore();
 }
 
-function drawSpringBlossomMini(ctx, x, y, r, isMai, rot, nightFactor, festivalGlow) {
+function drawSpringBlossomMini(ctx, x, y, r, isMai, rot, nightFactor, sprite, haloStyle) {
   if (r < 1) return;
   ctx.save();
   ctx.translate(x, y);
-  ctx.rotate(rot);
 
-  if (nightFactor > 0.5 && festivalGlow > 0.2) {
-    ctx.fillStyle = isMai
-      ? `rgba(255, 214, 96, ${0.22 * festivalGlow})`
-      : `rgba(246, 148, 168, ${0.2 * festivalGlow})`;
+  if (haloStyle) {
+    ctx.fillStyle = haloStyle;
     ctx.beginPath();
     ctx.arc(0, 0, r * 1.45, 0, Math.PI * 2);
     ctx.fill();
+  }
+
+  ctx.rotate(rot);
+
+  if (sprite) {
+    const drawSize = (r / MINI_BLOSSOM_SPRITE_RADIUS) * MINI_BLOSSOM_SPRITE_SIZE;
+    ctx.drawImage(sprite, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
+    ctx.restore();
+    return;
   }
 
   ctx.fillStyle = isMai

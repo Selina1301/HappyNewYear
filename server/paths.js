@@ -5,12 +5,33 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export const ROOT_DIR = path.resolve(__dirname, '..');
-export const DEFAULT_DATA_DIR = path.join(ROOT_DIR, 'data');
-export const DEFAULT_STORAGE_DIR = path.join(ROOT_DIR, 'storage');
 export const DEFAULT_PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 export const DEFAULT_VIEWS_DIR = path.join(__dirname, 'views');
-export const DEFAULT_PHOTOS_DIR = path.join(DEFAULT_PUBLIC_DIR, 'photos');
 export const DEFAULT_ASSETS_DIR = path.join(DEFAULT_PUBLIC_DIR, 'assets');
+
+function resolveEnvDir(envValue, fallbackPath) {
+  if (typeof envValue === 'string' && envValue.trim()) {
+    return path.resolve(ROOT_DIR, envValue.trim());
+  }
+  return fallbackPath;
+}
+
+export function resolveRuntimePaths(env = process.env) {
+  return {
+    dataDir: resolveEnvDir(env?.DATA_DIR, path.join(ROOT_DIR, 'data')),
+    storageDir: resolveEnvDir(env?.STORAGE_DIR, path.join(ROOT_DIR, 'storage')),
+    photosDir: resolveEnvDir(env?.PHOTOS_DIR, path.join(DEFAULT_PUBLIC_DIR, 'photos')),
+    publicDir: DEFAULT_PUBLIC_DIR,
+    viewsDir: DEFAULT_VIEWS_DIR,
+    assetsDir: DEFAULT_ASSETS_DIR
+  };
+}
+
+const initialPaths = resolveRuntimePaths(process.env);
+
+export const DEFAULT_DATA_DIR = initialPaths.dataDir;
+export const DEFAULT_STORAGE_DIR = initialPaths.storageDir;
+export const DEFAULT_PHOTOS_DIR = initialPaths.photosDir;
 
 export const ALLOWED_IMAGE_EXTS = new Set([
   '.jpg',

@@ -9,26 +9,11 @@
  * - Slower poetic growth & blooming rhythm (~7.8s total) + drifting petals & gliding ink swallows
  */
 
-function seededRand(seed) {
-  let s = seed % 2147483647;
-  if (s <= 0) s += 2147483646;
-  return () => {
-    s = (s * 16807) % 2147483647;
-    return (s - 1) / 2147483646;
-  };
-}
+import { seededRand, easeOutCubic, easeOutBack } from './utils/math.js';
 
-function easeOutCubic(t) {
-  const c = Math.max(0, Math.min(1, t));
-  return 1 - Math.pow(1 - c, 3);
-}
-
-function easeOutBack(t) {
-  const c = Math.max(0, Math.min(1, t));
-  const c1 = 1.55;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
-}
+const BLOSSOM_SPRITE_SIZE = 72;
+const BLOSSOM_SPRITE_RADIUS = 26;
+const BLOSSOM_VARIANTS = 3;
 
 export class KapokTree {
   constructor() {
@@ -38,19 +23,69 @@ export class KapokTree {
     this.buds = [];
     this.petals = [];
     this.swallows = [];
+    this.blossomSprites = null;
     this.builtWidth = 0;
-    this.builtHeight = 0;
     this.horizonY = 0;
     this.baseX = 0;
     this.scale = 1;
   }
 
+  createBlossomSprites() {
+    if (typeof document === 'undefined') return null;
+
+    const bakeVariant = (variant, isNightMode) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = BLOSSOM_SPRITE_SIZE;
+      canvas.height = BLOSSOM_SPRITE_SIZE;
+      const sctx = canvas.getContext('2d');
+      if (!sctx) return null;
+
+      sctx.translate(BLOSSOM_SPRITE_SIZE * 0.5, BLOSSOM_SPRITE_SIZE * 0.5);
+      sctx.lineCap = 'round';
+      sctx.lineJoin = 'round';
+      this.renderKapokFlowerArtwork(sctx, BLOSSOM_SPRITE_RADIUS, variant, isNightMode);
+      return canvas;
+    };
+
+    const day = [];
+    const night = [];
+    for (let v = 0; v < BLOSSOM_VARIANTS; v += 1) {
+      day.push(bakeVariant(v, false));
+      night.push(bakeVariant(v, true));
+    }
+    return { day, night };
+  }
+
+  destroy() {
+    if (this.blossomSprites) {
+      for (const group of [this.blossomSprites.day, this.blossomSprites.night]) {
+        for (const sprite of group) {
+          if (sprite) {
+            sprite.width = 0;
+            sprite.height = 0;
+          }
+        }
+      }
+      this.blossomSprites = null;
+    }
+    this.branches = [];
+    this.barkKnobs = [];
+    this.blossoms = [];
+    this.buds = [];
+    this.petals = [];
+    this.swallows = [];
+  }
+
   build(width, height, horizonY) {
     this.builtWidth = width;
-    this.builtHeight = height;
     this.horizonY = horizonY;
     this.baseX = width * 0.5;
 
+    if (!this.blossomSprites) {
+      this.blossomSprites = this.createBlossomSprites();
+    }
+
+    const isMobile = width < 640;
     const minDim = Math.min(width, height);
     this.scale = Math.max(0.58, Math.min(1.04, minDim / 800));
     // Crown sits cleanly below both Spring & Finale banners while towering over the village & folk trio
@@ -145,13 +180,18 @@ export class KapokTree {
 
       // Place rich Kapok blossoms & velvety buds along outer branches
       if (depth >= 2) {
-        const flowerCount = depth === 2 ? 2 : 3;
+        const flowerCount = isMobile
+          ? (depth === 2 ? 1 : 2)
+          : (depth === 2 ? 2 : 3);
+        const budChance = isMobile ? 0.24 : 0.35;
         for (let f = 0; f < flowerCount; f += 1) {
-          const tPos = 0.36 + (f / Math.max(1, flowerCount - 1)) * 0.62;
+          const tPos = flowerCount === 1
+            ? 0.68
+            : 0.36 + (f / (flowerCount - 1)) * 0.62;
           const bx = (1 - tPos) * (1 - tPos) * x0 + 2 * (1 - tPos) * tPos * cx + tPos * tPos * x1;
           const by = (1 - tPos) * (1 - tPos) * y0 + 2 * (1 - tPos) * tPos * cy + tPos * tPos * y1;
           const spread = (depth === 3 ? 10 : 6) * this.scale;
-          const isBud = depth === 3 && f === 0 && rand() < 0.35;
+          const isBud = depth === 3 && f === 0 && rand() < budChance;
 
           if (isBud) {
             this.buds.push({
@@ -169,7 +209,7 @@ export class KapokTree {
               radius: (8.4 + rand() * 5.2) * this.scale,
               rotation: rand() * Math.PI * 2,
               delay: rand() * 0.72,
-              variant: Math.floor(rand() * 3),
+              variant: Math.floor(rand() * BLOSSOM_VARIANTS),
               swayPhase: rand() * Math.PI * 2,
               swayAmp: depth * 1.25
             });
@@ -222,9 +262,30 @@ export class KapokTree {
     ];
   }
 
-  update(dt, time, bloomProgress, onPetalSplash) {
-    if (bloomProgress > 0.35 && this.blossoms.length > 0 && this.petals.length < 32) {
-      if (Math.random() < dt * 3.8 * bloomProgress) {
+  spawnBurst(x, y, count = 14) {
+    const safeCount = Math.max(0, Math.min(36, Math.floor(count)));
+    for (let i = 0; i < safeCount; i += 1) {
+      const ang = -Math.PI * (0.08 + Math.random() * 0.84);
+      const speed = 46 + Math.random() * 68;
+      this.petals.push({
+        x: x + (Math.random() - 0.5) * 18,
+        y,
+        vx: Math.cos(ang) * speed,
+        vy: Math.sin(ang) * speed * 0.6 + 12,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 4.5,
+        size: 5 * this.scale,
+        swayPhase: Math.random() * Math.PI * 2,
+        alpha: 0.98
+      });
+    }
+  }
+
+  update(dt, time, bloomProgress, onPetalSplash, { reducedMotion = false } = {}) {
+    const maxPetals = reducedMotion ? 10 : 32;
+    const spawnRate = reducedMotion ? 1.4 : 3.8;
+    if (bloomProgress > 0.35 && this.blossoms.length > 0 && this.petals.length < maxPetals) {
+      if (Math.random() < dt * spawnRate * bloomProgress) {
         const src = this.blossoms[Math.floor(Math.random() * this.blossoms.length)];
         this.petals.push({
           x: src.x,
@@ -410,23 +471,51 @@ export class KapokTree {
 
     // 4. Intricate Multi-Layered 5-Petal Kapok Blossoms (Hoa Gạo Đỏ Rực)
     if (bloomProgress > 0.01) {
+      const spriteSet = this.blossomSprites
+        ? (isNightMode ? this.blossomSprites.night : this.blossomSprites.day)
+        : null;
+      const nightHaloStyle = isNightMode
+        ? `rgba(242, 108, 62, ${0.16 + festivalGlow * 0.14})`
+        : null;
+      const spriteScale = BLOSSOM_SPRITE_SIZE / BLOSSOM_SPRITE_RADIUS;
+
       for (const fl of this.blossoms) {
         const localBloom = (bloomProgress - fl.delay) / 0.36;
         if (localBloom <= 0) continue;
         const pop = easeOutBack(Math.min(1, localBloom));
+        const r = fl.radius * pop;
+        if (r < 1.5) continue;
+
         const swayX = Math.sin(time * 1.1 + fl.y * 0.01) * fl.swayAmp;
         const swayY = Math.cos(time * 1.35 + fl.swayPhase) * 1.1;
+        const rot = fl.rotation + Math.sin(time + fl.swayPhase) * 0.07;
+        const sprite = spriteSet ? spriteSet[fl.variant % spriteSet.length] : null;
 
-        this.drawDetailedKapokFlower(
-          ctx,
-          fl.x + swayX,
-          fl.y + swayY,
-          fl.radius * pop,
-          fl.rotation + Math.sin(time + fl.swayPhase) * 0.07,
-          fl.variant,
-          isNightMode,
-          festivalGlow
-        );
+        if (sprite) {
+          ctx.save();
+          ctx.translate(fl.x + swayX, fl.y + swayY);
+          if (nightHaloStyle) {
+            ctx.fillStyle = nightHaloStyle;
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 1.48, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.rotate(rot);
+          const drawSize = r * spriteScale;
+          ctx.drawImage(sprite, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
+          ctx.restore();
+        } else {
+          this.drawDetailedKapokFlower(
+            ctx,
+            fl.x + swayX,
+            fl.y + swayY,
+            r,
+            rot,
+            fl.variant,
+            isNightMode,
+            festivalGlow
+          );
+        }
       }
     }
 
@@ -474,13 +563,17 @@ export class KapokTree {
    * Intricate Botanical Bombax Ceiba Blossom:
    * - Dark olive woody calyx shadow peeking between petals
    * - 5 thick fleshy curled crimson-vermilion petals with deeper ruby throats & coral rim catchlights
-   * - Golden-ochre central cup + radiating fan of 5 delicate stamen filaments with dark-maroon anthers
+   * - Golden-ochre central cup + radiating fan of 6 delicate stamen filaments with dark-maroon anthers
    */
   drawDetailedKapokFlower(ctx, x, y, radius, rotation, variant, isNightMode, festivalGlow) {
     if (radius < 1.5) return;
+    const spriteSet = this.blossomSprites
+      ? (isNightMode ? this.blossomSprites.night : this.blossomSprites.day)
+      : null;
+    const sprite = spriteSet ? spriteSet[variant % spriteSet.length] : null;
+
     ctx.save();
     ctx.translate(x, y);
-    ctx.rotate(rotation);
 
     // Warm lantern rim halo on blossoms during illuminated Finale night
     if (isNightMode) {
@@ -490,6 +583,19 @@ export class KapokTree {
       ctx.fill();
     }
 
+    ctx.rotate(rotation);
+
+    if (sprite) {
+      const drawSize = (radius / BLOSSOM_SPRITE_RADIUS) * BLOSSOM_SPRITE_SIZE;
+      ctx.drawImage(sprite, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
+    } else {
+      this.renderKapokFlowerArtwork(ctx, radius, variant, isNightMode);
+    }
+
+    ctx.restore();
+  }
+
+  renderKapokFlowerArtwork(ctx, radius, variant, isNightMode) {
     // Subtle olive-brown woody calyx lobes peeking between the 5 petals
     ctx.fillStyle = isNightMode ? '#2b3022' : '#4a5432';
     for (let i = 0; i < 5; i += 1) {
@@ -572,7 +678,5 @@ export class KapokTree {
     ctx.beginPath();
     ctx.arc(0, 0, radius * 0.12, 0, Math.PI * 2);
     ctx.fill();
-
-    ctx.restore();
   }
 }

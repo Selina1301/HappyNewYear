@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bảng Chủ Nhà — HappyNewYear 2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Mali:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/admin.css" />
 </head>
 <body>
@@ -14,122 +11,145 @@
     <header class="admin-header">
       <div>
         <span class="tag">CHỈ CHỦ NHÀ · LOCALHOST</span>
-        <h1>🏮 Bảng Điều Khiển Tết 2027</h1>
-        <p class="sub">Theo dõi bạn bè vào xem, đối chiếu mã nhận lì xì (chống photoshop) &amp; chỉnh 13 lời chúc trực tiếp.</p>
+        <h1 class="admin-h1">🏮 Bảng Điều Khiển Tết 2027</h1>
+        <p class="sub">Theo dõi bạn bè vào xem, đối chiếu mã nhận lì xì (chống photoshop) &amp; chỉnh danh sách lời chúc trực tiếp.</p>
       </div>
       <div class="header-actions">
-        <a href="/?demo=1" target="_blank" class="btn btn-primary">🌸 Xem thử luồng 00:00</a>
-        <a href="/" target="_blank" class="btn btn-ghost">⏳ Xem trang Đếm ngược</a>
+        <a href="/?demo=1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🌸 Xem thử luồng 00:00</a>
+        <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">⏳ Xem trang Đếm ngược</a>
         <button type="button" id="btn-refresh" class="btn btn-ghost">↻ Làm mới</button>
       </div>
     </header>
 
-    <!-- KPI Cards -->
-    <section class="kpi-grid" aria-label="Thống kê nhanh">
-      <div class="kpi-card">
-        <span class="kpi-label">Khách đã ghé</span>
-        <strong class="kpi-val" id="stat-visitors">0</strong>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">Đã rút Lì Xì</span>
-        <strong class="kpi-val" id="stat-lixi-count">0</strong>
-      </div>
-      <div class="kpi-card accent">
-        <span class="kpi-label">Tổng tiền Lì Xì phát</span>
-        <strong class="kpi-val" id="stat-lixi-total">0đ</strong>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">Ảnh trong public/photos/</span>
-        <strong class="kpi-val" id="stat-photos">0</strong>
-      </div>
-    </section>
-
-    <!-- Tier Breakdown -->
-    <section class="panel">
-      <h2>Phân Bố Mệnh Giá Lì Xì Thực Tế</h2>
-      <div class="tier-row">
-        <div class="tier-pill">5.000đ (15%): <strong id="tier-5000">0</strong></div>
-        <div class="tier-pill">10.000đ (35%): <strong id="tier-10000">0</strong></div>
-        <div class="tier-pill">20.000đ (35%): <strong id="tier-20000">0</strong></div>
-        <div class="tier-pill highlight">50.000đ (15%): <strong id="tier-50000">0</strong></div>
-      </div>
-    </section>
-
-    <!-- Visitor & Anti-Cheat Lì Xì Ledger -->
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Sổ Đối Chiếu Lì Xì &amp; Bạn Bè</h2>
-        <div class="ledger-tools">
-          <input type="search" id="search-ledger" placeholder="Tìm theo tên hoặc mã LIXI-2027-..." />
-          <button type="button" id="btn-reset-all" class="btn btn-danger">Xóa toàn bộ dữ liệu test</button>
+    <main>
+      <!-- KPI Cards -->
+      <section class="kpi-grid" aria-label="Thống kê nhanh">
+        <div class="kpi-card">
+          <span class="kpi-label">Khách đã ghé</span>
+          <strong class="kpi-val" id="stat-visitors">0</strong>
         </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Bạn bè</th>
-              <th>Lời chúc</th>
-              <th>Quẻ 2027</th>
-              <th>Lì Xì</th>
-              <th>Mã Đối Chiếu</th>
-              <th>IP / Ghi chú</th>
-              <th>Thao tác</th>
-            </tr>
-          </thead>
-          <tbody id="ledger-body">
-            <tr><td colspan="7" class="empty">Đang tải dữ liệu…</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Config Editor -->
-    <section class="panel">
-      <h2>Cấu Hình Giờ Đếm Ngược &amp; Bảo Mật</h2>
-      <form id="config-form" class="config-grid">
-        <label>
-          <span>Mốc 00:00:00 giờ Việt Nam (ISO-8601)</span>
-          <input type="text" id="cfg-targetIso" required />
-          <small>Tết Âm 2027: <code>2027-02-06T00:00:00+07:00</code> · Tết Dương 2027: <code>2027-01-01T00:00:00+07:00</code></small>
-        </label>
-        <label>
-          <span>Dòng mô tả mốc giao thừa</span>
-          <input type="text" id="cfg-targetLabel" required />
-        </label>
-        <label>
-          <span>Tên chủ nhà (ký cuối thiệp)</span>
-          <input type="text" id="cfg-hostName" required />
-        </label>
-        <label>
-          <span>Mã xem thử từ xa (<code>/?preview=...</code>)</span>
-          <input type="text" id="cfg-previewSecret" required />
-        </label>
-        <label class="checkbox-field">
-          <input type="checkbox" id="cfg-forceUnlocked" />
-          <span>Mở khóa ngay cho tất cả bạn bè (bỏ qua đếm ngược)</span>
-        </label>
-        <label class="checkbox-field">
-          <input type="checkbox" id="cfg-oneDrawPerIp" />
-          <span>Giới hạn 1 lần rút lì xì / địa chỉ IP (tắt nếu nhiều bạn dùng chung 1 Wi-Fi)</span>
-        </label>
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Lưu cấu hình</button>
-          <span id="cfg-status" class="status-msg"></span>
+        <div class="kpi-card">
+          <span class="kpi-label">Đã rút Lì Xì</span>
+          <strong class="kpi-val" id="stat-lixi-count">0</strong>
         </div>
-      </form>
-    </section>
+        <div class="kpi-card accent">
+          <span class="kpi-label">Tổng tiền Lì Xì phát</span>
+          <strong class="kpi-val" id="stat-lixi-total">0đ</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Ảnh trong public/photos/</span>
+          <strong class="kpi-val" id="stat-photos">0</strong>
+        </div>
+      </section>
 
-    <!-- 13 Wishes Editor -->
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Quản Lý 13 Lời Chúc Tết</h2>
-        <button type="button" id="btn-save-wishes" class="btn btn-primary">Lưu 13 lời chúc</button>
-      </div>
-      <p id="wishes-status" class="status-msg"></p>
-      <div id="wishes-list" class="wishes-list"></div>
-    </section>
+      <!-- Tier Breakdown (Hydrated dynamically from overview.lixiTiers) -->
+      <section class="panel">
+        <h2 class="admin-h2">Phân Bố Mệnh Giá Lì Xì Thực Tế</h2>
+        <div class="tier-row" id="tier-row">
+          <div class="tier-pill">Đang tải mệnh giá…</div>
+        </div>
+      </section>
+
+      <!-- Visitor & Anti-Cheat Lì Xì Ledger -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="admin-h2">Sổ Đối Chiếu Lì Xì &amp; Bạn Bè</h2>
+          <div class="ledger-tools">
+            <label for="search-ledger" class="sr-only">Tìm kiếm theo tên, mã Lì Xì hoặc địa chỉ IP</label>
+            <input
+              type="search"
+              id="search-ledger"
+              class="field-input"
+              aria-label="Tìm theo tên, mã Lì Xì hoặc IP"
+              placeholder="Tìm theo tên hoặc mã LIXI-2027-..."
+            />
+            <button type="button" id="btn-reset-all" class="btn btn-danger">Xóa toàn bộ dữ liệu test</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th scope="col">Bạn bè</th>
+                <th scope="col">Lời chúc</th>
+                <th scope="col">Quẻ 2027</th>
+                <th scope="col">Lì Xì</th>
+                <th scope="col">Mã Đối Chiếu</th>
+                <th scope="col">IP / Ghi chú</th>
+                <th scope="col">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body">
+              <tr><td colspan="7" class="empty">Đang tải dữ liệu…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Config Editor -->
+      <section class="panel">
+        <h2 class="admin-h2">Cấu Hình Giờ Đếm Ngược &amp; Bảo Mật</h2>
+        <form id="config-form" class="config-grid">
+          <label class="config-field">
+            <span>Tiêu đề trang web (tab trình duyệt)</span>
+            <input type="text" id="cfg-siteTitle" class="field-input" maxlength="120" required />
+          </label>
+          <label class="config-field">
+            <span>Mốc 00:00:00 giờ Việt Nam (ISO-8601)</span>
+            <input type="text" id="cfg-targetIso" class="field-input" maxlength="40" required />
+            <small>Tết Âm 2027: <code>2027-02-06T00:00:00+07:00</code> · Tết Dương 2027: <code>2027-01-01T00:00:00+07:00</code></small>
+          </label>
+          <label class="config-field">
+            <span>Dòng mô tả mốc giao thừa</span>
+            <input type="text" id="cfg-targetLabel" class="field-input" maxlength="120" required />
+          </label>
+          <label class="config-field">
+            <span>Tên chủ nhà (ký cuối thiệp)</span>
+            <input type="text" id="cfg-hostName" class="field-input" maxlength="60" required />
+          </label>
+          <label class="config-field">
+            <span>Link liên hệ nhận Lì Xì (Facebook / Zalo / Messenger)</span>
+            <input type="url" id="cfg-contactUrl" class="field-input" maxlength="240" placeholder="https://web.facebook.com/..." />
+            <small>Chỉ dùng đường dẫn <code>https://</code>, để trống nếu muốn ẩn nút liên hệ trên phiếu Lì Xì.</small>
+          </label>
+          <label class="config-field">
+            <span>Tốc độ dải ảnh kỷ niệm (giây / chu kỳ, 12–120)</span>
+            <input type="number" id="cfg-gallerySpeedSeconds" class="field-input" min="12" max="120" step="1" required />
+          </label>
+          <label class="config-field">
+            <span>Mã xem thử từ xa (<code>/?preview=...</code>)</span>
+            <input type="text" id="cfg-previewSecret" class="field-input" minlength="8" maxlength="48" pattern="[A-Za-z0-9_-]{8,48}" required />
+            <small>8–48 ký tự ASCII không dấu (A–Z, a–z, 0–9, _, -), không khoảng trắng.</small>
+          </label>
+          <label class="checkbox-field">
+            <input type="checkbox" id="cfg-forceUnlocked" />
+            <span>Mở khóa ngay cho tất cả bạn bè (bỏ qua đếm ngược)</span>
+          </label>
+          <label class="checkbox-field">
+            <input type="checkbox" id="cfg-oneDrawPerIp" />
+            <span>Giới hạn 1 lần rút lì xì / địa chỉ IP (tắt nếu nhiều bạn dùng chung 1 Wi-Fi)</span>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Lưu cấu hình</button>
+            <span id="cfg-status" class="status-msg" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Wishes Editor -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="admin-h2" id="wishes-heading">Quản Lý Lời Chúc Tết</h2>
+          <div class="wishes-tools">
+            <button type="button" id="btn-reload-wishes" class="btn btn-ghost">↻ Tải lại lời chúc</button>
+            <button type="button" id="btn-save-wishes" class="btn btn-primary">Lưu lời chúc</button>
+          </div>
+        </div>
+        <p id="wishes-status" class="status-msg" role="status" aria-live="polite"></p>
+        <div id="wishes-list" class="wishes-list"></div>
+      </section>
+    </main>
   </div>
 
   <script type="module" src="/js/admin.js"></script>

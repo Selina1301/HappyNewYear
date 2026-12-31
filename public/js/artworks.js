@@ -698,7 +698,7 @@ export const SHAKER_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
       <rect x="122" y="41" width="16" height="3.2" fill="#F2CF7E" stroke="#221914" stroke-width="0.9"/>
       <!-- Subtle engraved ink cartouche around slip number -->
       <rect x="124.2" y="48" width="11.6" height="68" rx="2" fill="#FAF3E3" fill-opacity="0.65" stroke="#B82B1E" stroke-width="0.75" opacity="0.82"/>
-      <text id="drawn-slip-number" x="130" y="82" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 130 82)" fill="#221914" font-family="'Playfair Display', Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="0.04em"></text>
+      <text id="drawn-slip-number" x="130" y="82" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 130 82)" fill="#221914" font-family="'Philosopher', Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="0.04em"></text>
     </g>
   </g>
 
@@ -765,8 +765,8 @@ export const SHAKER_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
         <circle cx="157.5" cy="209" r="1.3"/>
       </g>
       <!-- Embossed shadow + Classical Serif "XĂM" -->
-      <text x="130.8" y="215.5" text-anchor="middle" fill="#4A110E" font-family="'Playfair Display', Georgia, serif" font-size="17.5" font-weight="700" letter-spacing="0.06em" opacity="0.72">XĂM</text>
-      <text x="130" y="214.5" text-anchor="middle" fill="#FAE3A7" font-family="'Playfair Display', Georgia, serif" font-size="17.5" font-weight="700" letter-spacing="0.06em">XĂM</text>
+      <text x="130.8" y="215.5" text-anchor="middle" fill="#4A110E" font-family="'Philosopher', Georgia, serif" font-size="17.5" font-weight="700" letter-spacing="0.06em" opacity="0.72">XĂM</text>
+      <text x="130" y="214.5" text-anchor="middle" fill="#FAE3A7" font-family="'Philosopher', Georgia, serif" font-size="17.5" font-weight="700" letter-spacing="0.06em">XĂM</text>
     </g>
   </g>
 </svg>`;
@@ -1841,8 +1841,6 @@ export const ICONS = {
   gallery: `<svg ${ICON_ATTRS}><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2.4 11.3 5.5 8.2l2.3 2.2 2.5-2.7 3.3 3.6"/><circle cx="5.7" cy="5.7" r="1"/></svg>`,
   fortune: `<svg ${ICON_ATTRS}><path d="M4.1 6.6h7.8l-.8 7a.9.9 0 0 1-.9.9H5.8a.9.9 0 0 1-.9-.9l-.8-7Z"/><path d="M6.2 6.6 5.1 2.4"/><path d="M8 6.6V1.8"/><path d="M9.8 6.6l1.1-4.2"/><path d="M8 8.9 9.5 10.5 8 12.1 6.5 10.5Z"/></svg>`,
   download: `<svg ${ICON_ATTRS}><path d="M8 2.2v7.6"/><path d="M5.1 7.1 8 10l2.9-2.9"/><path d="M2.4 11.2v1.6a1 1 0 0 0 1 1h9.2a1 1 0 0 0 1-1v-1.6"/></svg>`,
-  copy: `<svg ${ICON_ATTRS}><rect x="5.5" y="5.5" width="8.3" height="8.3" rx="1.3"/><path d="M10.5 5.5V3.5a1.3 1.3 0 0 0-1.3-1.3H3.5a1.3 1.3 0 0 0-1.3 1.3v5.7a1.3 1.3 0 0 0 1.3 1.3h2"/></svg>`,
-  check: `<svg ${ICON_ATTRS}><path d="M3 8.4 6.3 11.8 13.2 4.5"/></svg>`,
   close: `<svg ${ICON_ATTRS}><path d="M3.8 3.8 12.2 12.2"/><path d="M12.2 3.8 3.8 12.2"/></svg>`,
   lantern: `<svg ${ICON_ATTRS}><path d="M8 1.5v1.6"/><path d="M5.6 3.1h4.8"/><path d="M5.8 11.9h4.4"/><ellipse cx="8" cy="7.5" rx="4.7" ry="4.3"/><path d="M6.4 3.4c-1.2 2.4-1.2 5.8 0 8.2"/><path d="M9.6 3.4c1.2 2.4 1.2 5.8 0 8.2"/><path d="M8 11.9v2.6"/></svg>`,
   firework: `<svg ${ICON_ATTRS}><path d="M8 1.8v2.7"/><path d="M8 11.5v2.7"/><path d="M1.8 8h2.7"/><path d="M11.5 8h2.7"/><path d="M3.6 3.6 5.5 5.5"/><path d="M10.5 10.5 12.4 12.4"/><path d="M12.4 3.6 10.5 5.5"/><path d="M5.5 10.5 3.6 12.4"/><circle cx="8" cy="8" r="1.1"/></svg>`,
